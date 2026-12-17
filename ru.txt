@@ -647,3 +647,17 @@ Ish joyida bo'lsangiz, birinchi tugmani bosing. Bo'lmasa, xaritadan toping. => �
 Ish joyini belgilang => Укажите место работы
 Internetni tekshirib, qayta urinib ko'ring. => Проверьте интернет и попробуйте ещё раз.
 . Internetni tekshirib, qayta urinib ko'ring. => . Проверьте интернет и попробуйте ещё раз.
+kamera: {0} => камера: {0}
+Kameralar => Камеры
+Kamera xodimni yuzidan tanisa, "Keldim" o'zi yoziladi. => Если камера узнает сотрудника по лицу, «Приход» отмечается сам.
+Oxirgi aloqa: {0} => Последняя связь: {0}
+Hali ulanmagan => Ещё не подключена
+Kamera ulanmagan. Xodimlar Keldim ni botdan bosadi. => Камера не подключена. Сотрудники отмечают «Приход» в боте.
+Kamera qo'shish => Добавить камеру
+Kamera nomi => Название камеры
+Sergeli, kirish eshigi => Сергели, входная дверь
+Kalit olasiz va uni filialdagi kamera kompyuteriga yozasiz. Kamera tanigan xodimga "Keldim" o'zi yoziladi va botdan xabar boradi. Kamera tanimasa, xodim botdan o'zi belgilaydi. => Вы получите ключ и впишете его на компьютере камеры в филиале. Сотруднику, которого узнала камера, «Приход» отмечается сам, и бот присылает ему сообщение. Если камера не узнала, сотрудник отмечается в боте сам.
+Kalit olish => Получить ключ
+XODIMPLUS_MANZIL = "{0}"\nXODIMPLUS_KALIT = "{1}" => XODIMPLUS_MANZIL = "{0}"\nXODIMPLUS_KALIT = "{1}"
+Kamera kaliti => Ключ камеры
+Kamera kompyuteridagi C:\\davomat\\sozlamalar.py fayliga shu ikki qatorni yozing. Kalit faqat hozir ko'rinadi, uni hech kimga bermang. => Впишите эти две строки в файл C:\\davomat\\sozlamalar.py на компьютере камеры. Ключ показывается только сейчас, никому его не давайте.

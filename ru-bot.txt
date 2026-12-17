@@ -399,3 +399,14 @@ Ish joyidan {0} metr uzoqdasiz. {1} metrdan yaqinroq keling => Вы в {0} м о
 Ish joyidan {0} km uzoqdasiz. {1} metrdan yaqinroq keling => Вы в {0} км от места работы. Нужно быть не дальше {1} м
 Ish joyi xaritada belgilanmagan. Rahbaringizga ayting => Место работы не отмечено на карте. Сообщите руководителю
 Xaritada ish joyini belgilang => Отметьте место работы на карте
+
+# Kamera
+Kamera sizni soat {0} da ko'rdi, "Keldim" yozildi. => Камера увидела вас в {0}, «Приход» отмечен.
+Kamera sizni soat {0} da ko'rdi, "Keldim" yozildi ({1}). => Камера увидела вас в {0}, «Приход» отмечен ({1}).
+{0} daqiqa kechikdingiz. => Вы опоздали на {0|минуту|минуты|минут}.
+Ketayotganda "Ketdim" ni bosing. => Перед уходом отметьте «Уход».
+Kamera kaliti noto'g'ri yoki o'chirilgan. Panelda Umumiy sozlamalar, Kameralar bo'limidan yangisini oling => Ключ камеры неверный или удалён. Получите новый в панели: Общие настройки, раздел Камеры
+Kamera nomini yozing => Укажите название камеры
+Kamera topilmadi => Камера не найдена
+Kamera qo'shildi: {0} => Добавлена камера: {0}
+Kamera o'chirildi: {0} => Удалена камера: {0}

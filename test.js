@@ -232,6 +232,33 @@ test("ikki marta bosilsa bitta belgi yoziladi", async () => {
   assert.deepEqual(r.map(x => x.code).sort(), [200, 400, 400]);
 });
 
+test('kamera: kalit, avtomatik Keldim va xodimga xabar', async () => {
+  const KAM = 610;
+  assert.equal((await api('p/import', BOSS, { branch_id: 1, text: 'Kamerov Karim\t90 000 06 10\tQorovul' })).added, 1);
+  await javob(KAM, () => write(KAM, '/start'), /Telefon raqamingizni/); await javob(KAM, () => raqam(KAM, '998900000610'), /Xush kelibsiz, Kamerov Karim/);
+  const code = (await api('me', KAM)).id_code, day = (await api('p/boot', BOSS)).today;
+  assert.equal((await api('p/camadd', FB, { name: 'X' })).code, 403, 'filial rahbari kamera qosha olmaydi');
+  const { key, url } = await api('p/camadd', BOSS, { name: 'Kirish eshigi' }); assert.ok(key && url);
+  const k = (r, b) => api('kamera/' + r, 0, { kalit: key, ...b });
+  assert.equal((await api('kamera/xodimlar', 0, { kalit: 'xato' })).code, 401); assert.equal((await api('kamera/xodimlar', 0, {})).code, 401);
+  assert.ok((await k('xodimlar')).xodimlar.some(e => e.code === code && e.name === 'Kamerov Karim'));
+  assert.equal((await k('rasm', { f: '../xodim.db' })).code, 404); assert.equal((await k('__proto__')).code, 404);
+  assert.equal((await k('qayd', { code: 99999 })).code, 404);
+  const r = await Promise.all([1, 2, 3].map(() => k('qayd', { code, time: Date.now() - 60e3, score: 0.61, photo: JPG, kamera: 'Kirish (58-kamera)' })));
+  assert.deepEqual(r.map(x => x.holat).sort(), ['bor', 'bor', 'yozildi'], 'bir vaqtda kelsa ham bitta belgi');
+  await until(() => lastTo(KAM, /^Kamera sizni soat \d\d:\d\d da ko'rdi, "Keldim" yozildi\.[\s\S]*"Ketdim" ni bosing/));
+  assert.equal(sent.filter(m => +m.chat_id === KAM && /Kamera sizni/.test(m.text || '')).length, 1);
+  assert.equal((await k('qayd', { code })).holat, 'bor', 'bir smenada kamera bitta yozadi');
+  assert.equal((await k('qayd', { code, time: Date.now() - 2 * 864e5 })).holat, 'eski');
+  const me = await api('me', KAM); assert.equal(me.today.last.type, 'in', 'xodim ilovasida endi Ketdim');
+  const m = (await api('p/dayone', BOSS, { id: me.ish, day })).marks; assert.deepEqual([m.length, m[0].cam, m[0].face], [1, 'Kirish (58-kamera)', 0.61]);
+  assert.match((await api('p/photo', BOSS, { f: m[0].photo })).src, /^data:image/);
+  assert.equal((await api('mark', KAM, { type: 'out', photo: JPG, ...JOY })).code, 200, 'ketishni xodim botdan belgilaydi');
+  const c = (await api('p/boot', BOSS)).cams; assert.deepEqual([c.length, c[0].name, !!c[0].seen], [1, 'Kirish eshigi', true]);
+  assert.equal((await api('p/camdel', BOSS, { id: c[0].id })).code, 200); assert.equal((await k('xodimlar')).code, 401, "o'chirilgan kalit ishlamaydi");
+  assert.equal((await api('p/empoff', BOSS, { id: me.ish })).code, 200); // keyingi sinovlar ro'yxatdagi birinchi xodimni oladi
+});
+
 test('oylik va jarima hisobi', () => {
   const { money } = require('./oylik');
   assert.deepEqual(["3 000 000", "3,000,000.00", "3.000.000 so'm", '2500000', '', 'uch million', '12a'].map(money), [3e6, 3e6, 3e6, 25e5, 0, null, null]);

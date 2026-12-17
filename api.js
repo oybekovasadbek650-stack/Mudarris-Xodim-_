@@ -141,6 +141,46 @@ module.exports = function makeApi({ yuz, db, tg, token, photos, docs, botName })
     }
   };
 
+  /* ---------------- KAMERA ---------------- */
+  // Filialdagi kamera kompyuteri (C:\davomat) xodimni yuzidan taniydi va shu yerga yozadi.
+  // Kamera faqat smenaning birinchi "Keldim" ini yozadi. Tanimasa, xodim odatdagidek botdan belgilaydi.
+  const FOTO = /^[mr]\d+-\d+-[0-9a-f]{8}\.jpg$/;
+  const kam = {
+    // Kamera bazasi uchun: faol xodimlar va tasdiqlangan rasmlari (profil + rahbar "O'zi" degan selfilar)
+    xodimlar() {
+      const l = new Map();
+      for (const e of db.all('select code, name from employees where active=1 order by ext, id')) if (!l.has(e.code)) l.set(e.code, { code: e.code, name: e.name, photos: [] });
+      const qosh = (code, f) => { const x = l.get(code); if (x && f && FOTO.test(f) && !x.photos.includes(f) && fs.existsSync(path.join(photos, f))) x.photos.push(f); };
+      for (const e of db.all('select code, photo from employees where active=1 and photo is not null order by ext, id')) qosh(e.code, e.photo);
+      for (const x of db.all('select code, photo from faces where v is not null order by at desc')) qosh(x.code, x.photo);
+      return { org: db.conf('org'), xodimlar: [...l.values()] };
+    },
+    async rasm(c, b) {
+      const f = String(b.f || '');
+      need(FOTO.test(f) && db.get('select 1 from employees where photo=? and active=1 union select 1 from faces where photo=?', f, f), 'Rasm topilmadi', 404);
+      const x = await fs.promises.readFile(path.join(photos, f)).catch(() => null);
+      return { src: 'data:image/jpeg;base64,' + need(x, 'Rasm topilmadi', 404).toString('base64') };
+    },
+    // Kamera tanigan payt. Internet uzilib qolsa kamera keyin yuboradi, shuning uchun vaqt kameradan keladi (1 sutkagacha)
+    async qayd(c, b) {
+      const now = Date.now(), t = +b.time > 0 ? Math.min(+b.time, now) : now;
+      if (now - t > 864e5) return { holat: 'eski' };
+      const odam = need(tg.ishlar(+b.code || 0)[0], 'Xodim topilmadi', 404), l = kunlik(odam);
+      need(l.length, 'Xodim topilmadi', 404);
+      const { x } = tanla(odam, null, t), e = x.e, day = x.r.day;
+      if (x.r.marks.length) return { holat: 'bor' }; // bu smenada belgisi bor: xodim o'zi davom ettiradi
+      if (pay.closed(day.slice(0, 7))) return { holat: 'yopiq' };
+      const f = typeof b.photo === 'string' && JPEG.test(b.photo) ? await savePhoto(Buffer.from(b.photo.split(',')[1], 'base64'), 'm' + e.id) : null;
+      const score = Number.isFinite(+b.score) && b.score !== null && b.score !== '' ? Math.round(+b.score * 1000) / 1000 : null;
+      const yozildi = db.tx(() => !db.get('select 1 from marks where emp_id=? and day=?', e.id, day) && !!db.run('insert into marks(emp_id,type,time,day,photo,face,cam) values(?,?,?,?,?,?,?)', e.id, 'in', t, day, f, score, txt(b.kamera) || c.name));
+      if (!yozildi) { if (f) await fs.promises.unlink(path.join(photos, f)).catch(() => {}); return { holat: 'bor' }; }
+      const late = tg.rangeRows(day, day, { emp: e.id, now: Math.max(t, Date.now()) })[0].rows[0]?.s.late || 0;
+      const kimga = db.get('select tg_id from employees where code=? and tg_id is not null', odam.code)?.tg_id;
+      if (kimga) bg(tg.say(kimga, [`Kamera sizni soat ${H.hm(t)} da ko'rdi, "Keldim" yozildi${l.length > 1 ? ` (${nom(e)})` : ''}.`, late ? `${late} daqiqa kechikdingiz.` : '', 'Ketayotganda "Ketdim" ni bosing.'].filter(Boolean).join('\n'), tg.app('Keldim / Ketdim')));
+      return { holat: 'yozildi', name: odam.name, late };
+    }
+  };
+
   /* ---------------- PANEL ---------------- */
   const scope = (a, b) => need(!a.branch_id || a.branch_id === b, "Bu filialga ruxsatingiz yo'q", 403);
   const boss = a => need(!a.branch_id, "Buni faqat bosh rahbar o'zgartiradi", 403);
@@ -237,6 +277,7 @@ module.exports = function makeApi({ yuz, db, tg, token, photos, docs, botName })
         schedules: db.all('select * from schedules where off=0 order by id').map(s => { const o = db.get('select * from olds where schedule_id=? and until>? order by until limit 1', s.id, t); return { ...s, days: JSON.parse(s.days), hozir: o ? { ...grafik.ver(o), until: o.until } : null }; }),
         holidays: db.all('select * from holidays where day>=? order by day', H.addDays(t, -31)),
         admins: all ? db.all('select * from admins order by name').map(x => ({ ...x, me: x.tg_id === a.tg_id })) : [],
+        cams: all ? db.all('select id, name, at, seen from cams order by id') : [],
         conf: Object.fromEntries(['rem_before', 'rem_miss', 'rem_out', 'report', 'fine', 'fine_cap', 'pay_absent', 'pay_leave', 'face'].map(k => [k, db.conf(k)])),
         staff: db.get('select count(distinct code) n, count(tg_id) linked from employees where active=1 and (? is null or branch_id=?)', a.branch_id, a.branch_id),
         yuz: yuz.tayyor(), wait: P.inbox(a).wait
@@ -264,7 +305,7 @@ module.exports = function makeApi({ yuz, db, tg, token, photos, docs, botName })
     dayone(a, b) {
       const e = empOf(a, b.id);
       need(H.isDay(b.day), 'Sanani tanlang');
-      return { photo: e.photo, position: e.position, free: !!db.get('select 1 from excused where emp_id=? and day=?', e.id, b.day), leave: !!db.get('select 1 from leaves where emp_id=? and day=?', e.id, b.day), marks: db.all('select m.type,m.time,m.photo,m.dist,m.manual,m.face,c.status tek from marks m left join checks c on c.mark_id=m.id and c.photo=m.photo where m.emp_id=? and m.day=? order by m.time', e.id, b.day).map(m => ({ ...m, time: H.hm(m.time) })) };
+      return { photo: e.photo, position: e.position, free: !!db.get('select 1 from excused where emp_id=? and day=?', e.id, b.day), leave: !!db.get('select 1 from leaves where emp_id=? and day=?', e.id, b.day), marks: db.all('select m.type,m.time,m.photo,m.dist,m.manual,m.face,m.cam,c.status tek from marks m left join checks c on c.mark_id=m.id and c.photo=m.photo where m.emp_id=? and m.day=? order by m.time', e.id, b.day).map(m => ({ ...m, time: H.hm(m.time) })) };
     },
     // Birinchi "Keldi" va oxirgi "Ketdi" tuzatiladi; "Keldi" bo'sh bo'lsa kun belgilari o'chadi.
     dayfix(a, b) {
@@ -688,6 +729,21 @@ module.exports = function makeApi({ yuz, db, tg, token, photos, docs, botName })
       bg(tg.menu(x.tg_id));
       return {};
     },
+    // Kamera kompyuteri uchun kalit: bir marta ko'rsatiladi, bazada faqat sha256 i turadi
+    camadd(a, b) {
+      boss(a);
+      const name = need(txt(b.name), 'Kamera nomini yozing'), key = crypto.randomBytes(24).toString('base64url');
+      db.run('insert into cams(name,key,at) values(?,?,?)', name, sha(key), Date.now());
+      db.audit(a.name, `Kamera qo'shildi: ${name}`);
+      return { key, url: db.conf('url') };
+    },
+    camdel(a, b) {
+      boss(a);
+      const x = row('cams', b.id, 'Kamera topilmadi');
+      db.run('delete from cams where id=?', x.id);
+      db.audit(a.name, `Kamera o'chirildi: ${x.name}`);
+      return {};
+    },
     audit(a) {
       boss(a);
       return { rows: db.all('select at,who,what from audit order by id desc limit 100').map(r => ({ ...r, at: `${H.dayOf(r.at)} ${H.hm(r.at)}` })) };
@@ -715,6 +771,11 @@ module.exports = function makeApi({ yuz, db, tg, token, photos, docs, botName })
         const t = need(tg.useToken('kirish', body.k), 'Havola eskirgan yoki ishlatilgan. Botdan yangisini oling', 401), s = crypto.randomBytes(32).toString('hex');
         db.run('insert into tokens values(?,?,?,?)', sha(s), 'sess', JSON.stringify({ id: t.id }), Date.now() + 7 * 864e5);
         return [200, {}, `xp=${s}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=604800`];
+      }
+      if (g === 'kamera') { // filialdagi kamera kompyuteri: Telegram emas, kalit bilan kiradi
+        const c = need(typeof body.kalit === 'string' && body.kalit && db.get('select * from cams where key=?', sha(body.kalit)), "Kamera kaliti noto'g'ri yoki o'chirilgan. Panelda Umumiy sozlamalar, Kameralar bo'limidan yangisini oling", 401);
+        db.run('update cams set seen=? where id=?', Date.now(), c.id);
+        return [200, await need(own(kam, k), 'topilmadi', 404)(c, body)];
       }
       let id = json(signed(body.initData)?.get('user') ?? null)?.id;
       if (g === 'p') {

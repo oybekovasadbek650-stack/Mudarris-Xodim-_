@@ -46,7 +46,11 @@ module.exports = function open(dir) {
   create index if not exists checks_wait on checks(status);
   create table if not exists drafts(tg_id integer primary key, data text not null);
   create table if not exists langs(tg_id integer primary key, til text not null);`);
-  if (!d.prepare('pragma table_info(marks)').all().some(c => c.name === 'face')) d.exec('alter table marks add column face real'); // yuz o'xshashligi; null = tekshirilmagan
+  const mc = new Set(d.prepare('pragma table_info(marks)').all().map(c => c.name));
+  if (!mc.has('face')) d.exec('alter table marks add column face real'); // yuz o'xshashligi; null = tekshirilmagan
+  if (!mc.has('cam')) d.exec('alter table marks add column cam text'); // kamera yozgan belgi: kamera nomi
+  // Filialdagi kamera kompyuterlari: kalit faqat sha256 ko'rinishida saqlanadi
+  d.exec('create table if not exists cams(id integer primary key, name text not null, key text not null unique, at integer not null, seen integer)');
   const sc = new Set(d.prepare('pragma table_info(schedules)').all().map(c => c.name));
   if (!sc.has('start')) d.exec('alter table schedules add column start text');
   if (!sc.has('off')) d.exec('alter table schedules add column off integer not null default 0');

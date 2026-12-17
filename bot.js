@@ -327,5 +327,5 @@ module.exports = function makeBot({ yuz, db, token, photos, appUrl, tgApi }) {
   const tell = async list => { for (const [id, text] of list) if (id) await say(id, text); };
   const royxat = makeRoyxat({ db, yuz, photos, bot, token, tgApi, org, admin, emp, menyu: bosh, tasdiqla: approve, rahbarga: sendApp });
   bot.catch(e => console.error('Bot xatosi:', e.message));
-  return { royxat, til, tilQoy, bosh, tanish, taklif, oziHam, bot, grafik, tell, ishlar, clash, ishQosh, adash, menu, say, sendApp, approve, reject, sendReq, answer, sendCheck, checkAns, dayRows, rangeRows, tick, token1, useToken, admin, emp };
+  return { app, royxat, til, tilQoy, bosh, tanish, taklif, oziHam, bot, grafik, tell, ishlar, clash, ishQosh, adash, menu, say, sendApp, approve, reject, sendReq, answer, sendCheck, checkAns, dayRows, rangeRows, tick, token1, useToken, admin, emp };
 };
