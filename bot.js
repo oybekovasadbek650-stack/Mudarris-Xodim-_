@@ -114,6 +114,8 @@ module.exports = function makeBot({ yuz, db, token, photos, appUrl, tgApi }) {
   chat.command('start', async ctx => {
     const m = /^([fr])-([0-9a-f]+)$/.exec(ctx.match || ''), id = ctx.from.id;
     if (m?.[1] === 'r') {
+      // Bosh rahbar filial havolasini sinab bossa, filial rahbariga tushib qolmasin; havola egasi uchun qoladi
+      if (admin(id) && !admin(id).branch_id) { await ctx.reply("Siz bosh rahbarsiz, bu havola boshqa rahbar uchun. Uni o'sha odamga yuboring."); return guide(ctx); }
       const t = useToken('rahbar', m[2]);
       if (!t) { if (!admin(id)) return ctx.reply("Bu havola eskirgan yoki ishlatilgan. Yangisini so'rang."); }
       else {

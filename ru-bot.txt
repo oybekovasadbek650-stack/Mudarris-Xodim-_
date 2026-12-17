@@ -85,6 +85,7 @@ Bosh menyu => Главное меню
 Xodim bitta tugmani bosib, yuzini suratga oladi. Rahbar kim kelgani va kechikkanini ko'radi. => Сотрудник нажимает одну кнопку и снимает лицо. Руководитель видит, кто пришёл и кто опоздал.
 Boshlash uchun START ni bosing. => Чтобы начать, нажмите START.
 Bu havola eskirgan yoki ishlatilgan. Yangisini so'rang. => Ссылка устарела или уже использована. Попросите новую.
+Siz bosh rahbarsiz, bu havola boshqa rahbar uchun. Uni o'sha odamga yuboring. => Вы главный руководитель, эта ссылка для другого руководителя. Отправьте её этому человеку.
 Bu taklif havolasi eskirgan. Rahbaringizdan yangisini so'rang. => Ссылка-приглашение устарела. Попросите новую у руководителя.
 Faqat rahbar uchun => Только для руководителя
 Kompyuterda panelga kirish. Havola 10 daqiqa va faqat bir marta ishlaydi, hech kimga bermang. => Вход в панель на компьютере. Ссылка действует 10 минут и только один раз, никому её не давайте.

@@ -188,7 +188,11 @@ test("to'liq oqim", async () => {
 
   // Filial rahbari faqat o'z filialini ko'radi
   assert.equal((await api('p/branch', BOSS, { name: 'Filial 2', place: XARITA, radius: 100, schedule_id: 1 })).code, 200);
-  const link = (await api('p/adminlink', BOSS, { branch: 2 })).link; write(FB, '/start ' + link.split('start=')[1]); await until(() => lastTo(FB, /<b>Demo/));
+  const link = (await api('p/adminlink', BOSS, { branch: 2 })).link;
+  // Bosh rahbar havolani o'zi sinab bossa, bosh rahbarligicha qoladi va havola egasiga ishlaydi
+  await javob(BOSS, () => write(BOSS, '/start ' + link.split('start=')[1]), /Siz bosh rahbarsiz/);
+  assert.equal((await api('p/conf', BOSS, { key: 'org', value: 'Demo' })).code, 200);
+  write(FB, '/start ' + link.split('start=')[1]); await until(() => lastTo(FB, /<b>Demo/));
   assert.equal((await api('p/day', FB, { day, branch: 1 })).rows.length, 0);
   assert.equal((await api('p/dayfix', FB, { id: d[0].id, day: y, in: '08:00' })).code, 403);
   assert.equal((await api('p/photo', FB, { f: one.marks[0].photo })).code, 403);
