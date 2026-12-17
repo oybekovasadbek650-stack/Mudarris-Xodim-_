@@ -54,6 +54,14 @@ nav .mk{display:block;padding:12px 12px 2px;color:#8296b4;font-size:12px;text-de
 .lang.dark button:not(.on):hover{color:#fff}
 nav .lang{margin:12px 12px 2px}nav .lang button:hover{background:none}
 .lang.sm{flex:0 0 auto}.lang.sm button{flex:0 0 auto;min-height:30px;padding:0 12px;font-size:13px}.sz .tlb{min-height:0;margin-left:auto}
+.kir{min-height:100dvh;display:grid;place-items:center;padding:24px;background:#eaf0f7}
+.kir .card{width:min(400px,100%);background:#fff;border:1px solid #dbe4ef;border-radius:18px;padding:32px 28px;box-shadow:0 18px 50px rgba(15,27,45,.1);display:flex;flex-direction:column;gap:14px}
+.kir .mark{width:52px;height:52px;border-radius:13px;background:var(--navy);color:#fff;font-weight:700;font-size:26px;display:grid;place-items:center}
+.kir h1{font-size:25px;font-weight:650;margin-top:4px;letter-spacing:-.02em}.kir>.card>.mut{margin-top:-6px}
+.kir label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mut);font-weight:500}
+.kir input{font:inherit;font-size:16px;color:var(--ink);padding:12px 14px;border:1px solid #cbd5e1;border-radius:10px;background:#fff}
+.kir input:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+.kir .btn{margin-top:4px}.kir .hint{margin-top:4px;line-height:1.55}.kir>.lang{margin-top:12px;width:min(400px,100%)}
 nav svg{width:22px;height:22px}nav i,.cnt{font-style:normal;font-size:13px;font-weight:600;background:var(--no);color:#fff;border-radius:20px;min-width:22px;text-align:center;padding:1px 6px;margin-left:auto}
 main{padding:34px clamp(16px,2.6vw,44px) 64px;max-width:1760px;width:100%}
 .hd{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:24px}.hd>div:first-child{flex:1 1 320px}.hd .mut{margin-top:6px;max-width:62ch}.hd select{width:240px;margin:0}
@@ -189,7 +197,7 @@ async function call(r,b={}){
 const p=(r,b)=>call('p/'+r,b);
 const LANGS=[['uz',"O'zbekcha"],['ru','Русский']];
 const langSel=(c='',sm)=>`<div class="lang${c?' '+c:''}${sm?' sm':''}" role="group" aria-label="Til / Язык">${LANGS.map(([v,t])=>`<button type="button" data-set="${v}"${TIL===v?' class="on" aria-current="true"':''}>${t}</button>`).join('')}</div>`;
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-set]');if(!b||b.classList.contains('on'))return;const til=b.dataset.set;b.closest('.lang')?.querySelectorAll('button').forEach(x=>x.disabled=true);try{await p('til',{til});tilga(til)}catch(x){b.closest('.lang')?.querySelectorAll('button').forEach(y=>y.disabled=false);toast(x.message)}});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-set]');if(!b||b.classList.contains('on'))return;const til=b.dataset.set;b.closest('.lang')?.querySelectorAll('button').forEach(x=>x.disabled=true);try{await p('til',{til})}catch{}tilga(til)});
 let tt;const toast=t=>{const e=$('#toast');(dlg.open?dlg:document.body).append(e);e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2800)};
 const opts=(l,v)=>l.map(x=>`<option value="${x.id}"${x.id==v?' selected':''}>${esc(x.name)}</option>`).join('');
 // Rasmlar faqat ekranga yaqinlashganda olinadi
@@ -616,7 +624,9 @@ function here(root){
 const vq=ms=>{const d=new Date(ms),z=n=>String(n).padStart(2,'0');return `${kun(`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`)}, ${z(d.getHours())}:${z(d.getMinutes())}`};
 async function sozlama(){
   const C=B.conf,sec=(t,m,b,x)=>`<section class="pn"><div class="sh"><div><h2>${t}</h2><p class="mut sm">${m}</p></div>${b?`<button class="btn s" id="${b}">${IC.plus}Qo'shish</button>`:''}</div>${x}</section>`;
-  if(!B.all)return{html:hd('Umumiy sozlamalar',"Buni bosh rahbar o'zgartiradi."),on(){}};
+  const parolSec=sec('Panelga kirish',B.login?'Login va parol bilan kirasiz.':"Login va parol o'rnating — keyin shu bilan kirasiz.",'',`<button class="row" id="parol"><div class="g"><b>${B.login?esc(B.login):"O'rnatilmagan"}</b><span class="mut sm">${B.login?"O'zgartirish uchun bosing":"Hozir faqat botdan havola bilan kiriladi"}</span></div>${IC.ong}</button>`);
+  const parolWire=()=>{$('#parol').onclick=()=>{open('Panelga kirish',`<label>Login<input id="pl" autocapitalize="none" autocorrect="off" spellcheck="false" value="${esc(B.login||'')}"></label><label>${B.login?'Yangi parol':'Parol'}<input id="pp" type="password" autocomplete="new-password"></label><p class="mut sm">Login: 3–24 ta kichik harf, raqam, _ yoki nuqta. Parol: kamida 5 ta belgi.</p>`,SAVE());act('save',()=>p('parol',{login:V('pl'),parol:V('pp')}).then(()=>0))};};
+  if(!B.all)return{html:hd('Sozlamalar',"Panelga kirish ma'lumotlaringiz.")+`<div class="uch">${parolSec}</div>`,on(){parolWire()}};
   const tarix=(await p('audit')).rows,tq=r=>`<div class="qat"><span>${esc(r.what.replace(/\d{4}-\d\d-\d\d/g,kun))}<small>${esc(r.who)}, ${kun(r.at)}, soat ${r.at.slice(11)}</small></span></div>`;
   return{html:`${hd('Umumiy sozlamalar',"Hamma filialga tegishli qoidalar. O'zgartirish uchun qatorni bosing.")}<div class="uch">
   ${sec('Kompaniya','Xodimlar botda shu nomni ko\'radi.','',`<button class="row" id="org"><div class="g"><b>${esc(B.org)}</b></div>${IC.ong}</button>`)}
@@ -627,11 +637,12 @@ async function sozlama(){
   ${sec('Sizga ertalabki xabar','Kim kelmagani va kechikkani botga keladi.','',`<label class="chk">Har kuni yuborilsin<input type="checkbox" id="ron"${C.report?' checked':''}></label><label class="chk">Soat nechada<span style="width:90px">${tm('rt',C.report||'09:30')}</span></label>`)}
   ${sec('Rahbarlar','Panelga kira oladigan odamlar.','ra',B.admins.map(a=>`<div class="row">${av(a.name)}<div class="g"><b>${esc(a.name)}${a.me?' (siz)':''}</b><span class="mut sm">${a.branch_id?`Faqat ${esc(B.branches.find(b=>b.id===a.branch_id)?.name)}`:"Hammasini ko'radi va o'zgartiradi"}</span></div>${a.me?'':`<button class="lnk no" data-r="${a.tg_id}">O'chirish</button>`}</div>`).join(''))}
   ${sec('Kameralar','Kamera xodimni yuzidan tanisa, "Keldim" o\'zi yoziladi.','ka',B.cams.map(k=>`<div class="row"><div class="g"><b>${esc(k.name)}</b><span class="mut sm">${k.seen?`Oxirgi aloqa: ${vq(k.seen)}`:'Hali ulanmagan'}</span></div><button class="lnk no" data-k="${k.id}">O'chirish</button></div>`).join('')||'<p class="mut" style="padding:12px 0">Kamera ulanmagan. Xodimlar Keldim ni botdan bosadi.</p>')}</div>
+  ${parolSec}
   <section class="pn"><div class="sh"><div><h2>Oxirgi o'zgarishlar</h2><p class="mut sm">Kim, qachon, nimani o'zgartirgan.</p></div>${tarix.length>8?'<button class="lnk" id="au">Hammasi</button>':''}</div>${tarix.length?`<div class="tash">${tarix.slice(0,8).map(tq).join('')}</div>`:'<p class="mut">Hali o\'zgarish yo\'q.</p>'}</section>`,
   on(){
     const quick=async(r,b)=>{try{await p(r,b);toast('Saqlandi')}catch(e){toast(e.message)}await reload()};
     $('#org').onclick=()=>{open('Kompaniya nomi',`<label>Nomi<input id="o" maxlength="80" value="${esc(B.org)}"></label>`,SAVE());act('save',()=>p('conf',{key:'org',value:V('o')}).then(()=>0))};
-    $('#qo').onclick=qoidaOyna;    
+    $('#qo').onclick=qoidaOyna;parolWire();
     $('#ba').onclick=()=>{open("Bayram qo'shish",`<label>Sana${df('d','')}</label><label>Nomi<input id="n" maxlength="60" placeholder="Yangi yil"></label>`,SAVE("Qo'shish"));act('save',()=>p('holiday',{day:V('d'),name:V('n')}).then(()=>0),"Bayram qo'shildi")};
     const twice=(b,fn)=>b.onclick=()=>{b.textContent="Ha, o'chirilsin";b.onclick=fn};
     $$('[data-h]').forEach(b=>twice(b,()=>quick('holiday',{day:b.dataset.h,off:1})));$$('[data-r]').forEach(b=>twice(b,()=>quick('admindel',{id:b.dataset.r})));$$('[data-k]').forEach(b=>twice(b,()=>quick('camdel',{id:b.dataset.k})));
@@ -721,12 +732,21 @@ async function draw(){
   $$('[data-go]').forEach(b=>b.onclick=()=>jump(b.dataset.go));
 }
 async function reload(){try{B=await p('boot');$('nav p').textContent=B.org}catch(e){toast(e.message)}await draw()}
+function kirish(){
+  $('#app').removeAttribute('aria-busy');$('#app').style.display='block';
+  $('#app').innerHTML=`<div class="kir"><form class="card" id="lf"><span class="mark" aria-hidden="true">X+</span><h1>Xodim+ paneli</h1><p class="mut">Davom etish uchun login va parolingizni kiriting.</p><label>Login<input id="lg" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></label><label>Parol<input id="pw" type="password" autocomplete="current-password"></label><p class="err" id="le" role="alert"></p><button class="btn p" type="submit">Kirish</button><p class="mut sm hint">Birinchi marta yoki parolni unutdingizmi? Botda <b>"Kompyuterda ochish"</b> tugmasini bosing — havola orqali kirib, parol o'rnatasiz.</p></form>${langSel()}</div>`;
+  const f=$('#lf');
+  f.onsubmit=async ev=>{ev.preventDefault();const b=f.querySelector('button[type=submit]');b.disabled=true;$('#le').textContent='';
+    try{await call('login',{login:$('#lg').value.trim(),parol:$('#pw').value});location.reload()}
+    catch(x){$('#le').textContent=x.message||'Kirib bo\'lmadi';b.disabled=false}};
+  $('#lg').focus();
+}
 async function boot(){
   try{
     const k=location.pathname==='/kirish'&&new URLSearchParams(location.search).get('k');
     if(k){history.replaceState(null,'','/panel');await call('login',{k})}
     B=await p('boot');if(B.til&&B.til!==TIL)return tilga(B.til);
-  }catch(e){$('#app').removeAttribute('aria-busy');$('#app').innerHTML=`<div class="mid" style="text-align:center"><h1>${esc(e.message)}</h1><p class="mut">Telegramda botga istalgan xabar yozing va "Panelni ochish" tugmasini bosing.</p></div>`;$('#app').style.display='block';return}
+  }catch(e){kirish();return}
   S.day||=B.today;S.month||=B.today.slice(0,7);
   if(B.setup)return setup();
   if(!menyu().some(([k])=>k===tab))tab='bugun';

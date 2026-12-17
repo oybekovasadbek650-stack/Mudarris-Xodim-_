@@ -218,7 +218,7 @@ test("eslatma va ertalabki hisobot bir marta ketadi", async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'xodim-tick-')), db = require('./db')(dir);
   const tg = require('./bot')({ db, token: TOKEN, photos: dir, appUrl: () => 'https://x.test', tgApi: `http://localhost:${port}` }), day = '2026-12-16';
   db.run('insert into schedules(name,days) values(?,?)', 'A', JSON.stringify(Array(7).fill(['09:00', '18:00'])));
-  db.run("insert into branches(name,schedule_id,code) values('F',1,'a')"); db.run("insert into admins values(900,'R',null)");
+  db.run("insert into branches(name,schedule_id,code) values('F',1,'a')"); db.run("insert into admins(tg_id,name,branch_id) values(900,'R',null)");
   db.run("insert into employees(name,phone,tel9,branch_id,schedule_id,tg_id,since) values('Eslat','998900000901','900000901',1,1,901,'2026-12-01')");
   const n = re => sent.filter(m => [900, 901].includes(+m.chat_id) && re.test(m.text || '')).length;
   for (const t of ['08:45', '08:46', '09:10', '09:11', '09:30', '09:31']) await tg.tick(H.at(day, t));
@@ -395,7 +395,7 @@ test('yuz tekshiruvi: qayta olish, rahbarga yuborish, javob', async () => {
   const yuz = require('./yuz')({ db, photos: dir, mashina }), tg = require('./bot')({ yuz, db, token: TOKEN, photos: dir, appUrl: () => 'https://x.test', tgApi: `http://localhost:${port}` });
   const call = require('./api')({ yuz, db, tg, token: TOKEN, photos: dir, docs: dir, botName: () => 'x' }), rasm = k => 'data:image/jpeg;base64,' + Buffer.concat([Buffer.from([0xff, 0xd8]), Buffer.from(k)]).toString('base64');
   const q = async (r, id, b = {}) => { const [code, o] = await call(r, { initData: init(id), ...b }); return { ...o, http: code }; }, mark = (type, k) => q('mark', U, { ...JOY, type, photo: rasm(k) });
-  db.run("insert into schedules(name,days) values('A',?)", JSON.stringify(Array(7).fill(['00:00', '23:59']))); db.run("insert into branches(name,lat,lng,schedule_id,code) values('B',41.311081,69.240562,1,'ab')"); db.run("insert into admins values(?,'Boshliq',null)", BOSS);
+  db.run("insert into schedules(name,days) values('A',?)", JSON.stringify(Array(7).fill(['00:00', '23:59']))); db.run("insert into branches(name,lat,lng,schedule_id,code) values('B',41.311081,69.240562,1,'ab')"); db.run("insert into admins(tg_id,name,branch_id) values(?,'Boshliq',null)", BOSS);
   db.run("insert into employees(name,phone,tel9,branch_id,schedule_id,tg_id,since) values('Yuz Egasi','998900000901','900000901',1,1,?,?)", U, day);
   const n = () => db.get('select count(*) n from marks').n, kut = async () => (await q('p/inbox', BOSS)).faces;
 

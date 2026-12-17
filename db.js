@@ -56,6 +56,10 @@ module.exports = function open(dir) {
   if (!sc.has('off')) d.exec('alter table schedules add column off integer not null default 0');
   if (!cols.has('salary')) d.exec('alter table employees add column salary integer not null default 0');
   if (!cols.has('until')) d.exec('alter table employees add column until text');
+  const ac = new Set(d.prepare('pragma table_info(admins)').all().map(c => c.name)); // panelga login+parol bilan kirish
+  if (!ac.has('login')) d.exec('alter table admins add column login text');
+  if (!ac.has('pass')) d.exec('alter table admins add column pass text');
+  d.exec('create unique index if not exists admin_login on admins(login) where login is not null');
   const cache = new Map();
   const st = s => { let x = cache.get(s); if (!x) cache.set(s, x = d.prepare(s)); return x; };
   const db = {

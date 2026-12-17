@@ -120,7 +120,7 @@ module.exports = function makeBot({ yuz, db, token, photos, appUrl, tgApi }) {
       if (!t) { if (!admin(id)) return ctx.reply("Bu havola eskirgan yoki ishlatilgan. Yangisini so'rang."); }
       else {
         const name = [ctx.from.last_name, ctx.from.first_name].filter(Boolean).join(' ');
-        db.run('insert into admins values(?,?,?) on conflict(tg_id) do update set branch_id=excluded.branch_id', id, emp(id)?.name || name, t.branch);
+        db.run('insert into admins(tg_id,name,branch_id) values(?,?,?) on conflict(tg_id) do update set branch_id=excluded.branch_id', id, emp(id)?.name || name, t.branch);
         db.audit(name, "Rahbar bo'ldi (havola orqali)");
       }
     } else if (m) {

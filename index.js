@@ -86,7 +86,7 @@ process.on('SIGTERM', () => stop());
   await new Promise((ok, no) => server.once('error', no).listen({ port: PORT, backlog: 4096 }, ok));
   await tg.bot.init();
   name = tg.bot.botInfo.username;
-  if (process.env.ADMIN_ID && !db.get('select 1 from admins')) db.run('insert into admins values(?,?,null)', +process.env.ADMIN_ID, 'Bosh rahbar');
+  if (process.env.ADMIN_ID && !db.get('select 1 from admins')) db.run('insert into admins(tg_id,name,branch_id) values(?,?,null)', +process.env.ADMIN_ID, 'Bosh rahbar');
   // Manzil kutilayotganda ham chat ishlaydi (ro'yxatdan o'tish chatda). Ilova tugmasi manzil tayyor bo'lgach ochiladi
   let ish = null;
   if (!url && (eski = db.conf('url'))) { ish = tg.bot.start(); ish.catch(e => { console.error('Bot:', e.message); stop(1); }); console.log('Chat ishlayapti, ilova manzili kutilmoqda'); }

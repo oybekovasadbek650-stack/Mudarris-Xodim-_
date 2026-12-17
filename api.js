@@ -13,6 +13,8 @@ const JPEG = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/;
 const txt = (s, n = 60) => String(s ?? '').trim().replace(/\s+/g, ' ').slice(0, n);
 const digits = p => { const d = String(p ?? '').replace(/\D/g, ''); return d.length === 9 ? '998' + d : d; };
 const sha = s => crypto.createHash('sha256').update(s).digest('hex');
+const hashPass = p => { const salt = crypto.randomBytes(16); return salt.toString('hex') + ':' + crypto.scryptSync(p, salt, 32).toString('hex'); };
+const checkPass = (p, stored) => { try { const [s, h] = String(stored || '').split(':'); if (!h) return false; const a = crypto.scryptSync(p, Buffer.from(s, 'hex'), 32), b = Buffer.from(h, 'hex'); return a.length === b.length && crypto.timingSafeEqual(a, b); } catch { return false; } };
 const json = s => { try { return JSON.parse(s); } catch { return null; } };
 class Err extends Error { constructor(m, code = 400) { super(m); this.code = code; } }
 const need = (x, m, code) => { if (!x) throw new Err(m, code); return x; };
@@ -272,7 +274,7 @@ module.exports = function makeApi({ yuz, db, tg, token, photos, docs, botName })
     boot(a) {
       const org = db.conf('org'), all = !a.branch_id, t = H.dayOf(Date.now());
       return {
-        til: tg.til(a.tg_id), org, setup: !org, name: a.name, all, branch: a.branch_id, bot: botName(), today: t,
+        til: tg.til(a.tg_id), org, setup: !org, name: a.name, all, branch: a.branch_id, bot: botName(), today: t, login: a.login || null,
         branches: db.all('select * from branches order by id').filter(b => all || b.id === a.branch_id),
         schedules: db.all('select * from schedules where off=0 order by id').map(s => { const o = db.get('select * from olds where schedule_id=? and until>? order by until limit 1', s.id, t); return { ...s, days: JSON.parse(s.days), hozir: o ? { ...grafik.ver(o), until: o.until } : null }; }),
         holidays: db.all('select * from holidays where day>=? order by day', H.addDays(t, -31)),
@@ -719,6 +721,16 @@ module.exports = function makeApi({ yuz, db, tg, token, photos, docs, botName })
       const br = b.branch ? row('branches', b.branch, 'Filial topilmadi').id : null;
       return { link: `https://t.me/${botName()}?start=r-${tg.token1('rahbar', { branch: br }, 864e5)}` };
     },
+    parol(a, b) { // har rahbar o'ziga panelga kirish login+parolini o'rnatadi
+      const login = String(b.login || '').trim().toLowerCase();
+      need(/^[a-z0-9_.]{3,24}$/.test(login), "Login 3–24 ta kichik harf, raqam yoki _ . belgidan iborat bo'lsin");
+      need(!db.get('select 1 from admins where login=? and tg_id!=?', login, a.tg_id), 'Bu login band, boshqasini tanlang');
+      const parol = String(b.parol || '');
+      need(parol.length >= 5, "Parol kamida 5 ta belgidan iborat bo'lsin");
+      db.run('update admins set login=?, pass=? where tg_id=?', login, hashPass(parol), a.tg_id);
+      db.audit(a.name, "Panelga kirish login/parolini o'rnatdi");
+      return { ok: true, login };
+    },
     admindel(a, b) {
       boss(a);
       const x = need(admin(+b.id || 0), 'Rahbar topilmadi', 404);
@@ -767,9 +779,12 @@ module.exports = function makeApi({ yuz, db, tg, token, photos, docs, botName })
   async function javob(route, body, cookie) {
     try {
       const [g, k] = route.split('/');
-      if (route === 'login') { // kompyuterdan bir martalik havola bilan kirish
-        const t = need(tg.useToken('kirish', body.k), 'Havola eskirgan yoki ishlatilgan. Botdan yangisini oling', 401), s = crypto.randomBytes(32).toString('hex');
-        db.run('insert into tokens values(?,?,?,?)', sha(s), 'sess', JSON.stringify({ id: t.id }), Date.now() + 7 * 864e5);
+      if (route === 'login') { // panelga kirish: login+parol yoki botdan bir martalik havola
+        let uid;
+        if (body.k) uid = need(tg.useToken('kirish', body.k), 'Havola eskirgan yoki ishlatilgan. Botdan yangisini oling', 401).id;
+        else { const lg = String(body.login || '').trim().toLowerCase(); const a = lg && db.get('select * from admins where login=?', lg); need(a && checkPass(String(body.parol || ''), a.pass), 'Login yoki parol xato', 401); uid = a.tg_id; }
+        const s = crypto.randomBytes(32).toString('hex');
+        db.run('insert into tokens values(?,?,?,?)', sha(s), 'sess', JSON.stringify({ id: uid }), Date.now() + 7 * 864e5);
         return [200, {}, `xp=${s}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=604800`];
       }
       if (g === 'kamera') { // filialdagi kamera kompyuteri: Telegram emas, kalit bilan kiradi

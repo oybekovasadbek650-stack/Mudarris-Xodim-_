@@ -21,7 +21,7 @@ db.tx(() => {
   db.run('insert into schedules(name,days,grace) values(?,?,15)', 'Asosiy', JSON.stringify(week));
   db.run("insert into branches(name,lat,lng,schedule_id,code) values('Bosh ofis',41.311081,69.240562,1,'a1b2c3')");
   db.run("insert into branches(name,lat,lng,schedule_id,code) values('Ombor',41.28,69.2,1,'d4e5f6')");
-  db.run("insert into admins values(?,'Rahimov Anvar',null)", BOSS);
+  db.run("insert into admins(tg_id,name,branch_id) values(?,'Rahimov Anvar',null)", BOSS);
   const N = ['Aliyeva Dilnoza', 'Karimov Jasur', 'Rahimova Malika', 'Toshmatov Bekzod', 'Yusupova Nilufar', 'Ergashev Sardor', 'Nazarova Gulnora', 'Qodirov Otabek', 'Saidova Kamola', 'Mirzayev Aziz'], L = ['Sotuvchi', 'Kassir', 'Haydovchi', 'Menejer'];
   // Katta kompaniya: 850 xodim
   const FM = ['Aliyev', 'Karimov', 'Rahimov', 'Toshmatov', 'Yusupov', 'Ergashev', 'Nazarov', 'Qodirov', 'Saidov', 'Mirzayev', 'Abdullayev', 'Hasanov', 'Sobirov', 'Umarov', 'Ismoilov', 'Jo\'rayev', 'Xolmatov', 'Normatov', 'Usmonov', 'Valiyev', 'Tursunov'], IM = ['Jasur', 'Bekzod', 'Sardor', 'Otabek', 'Aziz', 'Rustam', 'Dilshod', 'Sherzod', 'Ulug\'bek', 'Nodir', 'Farhod', 'Shuhrat', 'Ilhom', 'Anvar', 'Botir', 'Dilnoza', 'Malika', 'Nilufar', 'Gulnora', 'Kamola', 'Zarina', 'Madina', 'Sevara', 'Feruza', 'Nargiza', 'Lola', 'Shahnoza', 'Mohira', 'Barno', 'Umida', 'Ziyoda', 'Iroda', 'Davron', 'Jamshid', 'Alisher', 'Temur', 'Kamron', 'Doston', 'Islom', 'Murod'];
