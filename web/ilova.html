@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Xodim+</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315305a'/%3E%3Cpath d='M9 16.5l5 5 9.5-11' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<style>
+/* Panel bilan bir uslub: to'q ko'k tepa qism, och ko'k fon, oq taxtachalar. O'rtada bitta tugma-soat. Rang faqat tugma va holat uchun. */
+@font-face{font-family:'Tugma';font-weight:700;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2')}
+:root{color-scheme:light;--ink:#17233a;--mut:#59677c;--soft:#f1f5f9;--fon:#eaf0f7;--navy:#15305a;--line:#dbe4ef;--green:#00845a;--blue:#1f559b;--late:#a86200;--no:#c5321f}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--fon);color:var(--ink);font:16px/1.45 Onest,-apple-system,system-ui,Roboto,sans-serif}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+h1,p{margin:0}h1{font-size:22px}
+#v{height:var(--tg-viewport-stable-height,100dvh);max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:12px;padding:0 16px calc(12px + env(safe-area-inset-bottom))}
+.mid{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}.mid.soat{container-type:size}
+/* Tugma-soat: 60 chiziq. Tashqarida soniya, ishda ish kunining o'tgan qismi, yuborishda aylanadi, qabul qilinsa hammasi yonadi */
+.dial{--c:var(--green);position:relative;container-type:inline-size;width:max(150px,min(92cqw,100cqh - 72px,350px));aspect-ratio:1;flex:none}
+.dial.out{--c:var(--blue)}
+.dial svg.t{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.t line{stroke:#c3d0e0;stroke-width:2.6;stroke-linecap:round;transition:stroke .5s,stroke-width .3s}
+.t line.on{stroke:var(--c);stroke-opacity:.5}
+.t line.bosh{stroke:var(--c);stroke-opacity:1;stroke-width:4.5}
+.dial.out .bosh{animation:nafas 2s ease-in-out infinite}
+.go,.face,.disk{position:absolute;inset:13%;width:74%;height:74%;border-radius:50%}
+.go,.disk{color:#fff;background:var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;
+box-shadow:inset 0 2px 1px rgba(255,255,255,.3),inset 0 -10px 20px rgba(0,0,0,.1),0 1px 2px rgba(23,35,58,.18),0 10px 16px -8px rgba(23,35,58,.34)}
+.go{transition:transform .16s ease,box-shadow .16s ease}
+.go:active{transform:translateY(4px) scale(.97);box-shadow:inset 0 4px 14px rgba(0,0,0,.24),0 1px 2px rgba(23,35,58,.16),0 3px 6px -4px rgba(23,35,58,.3)}
+.go svg{width:9.4cqi;height:9.4cqi;margin-bottom:1.6cqi;opacity:.92}
+.go b,.time{font-family:'Tugma',system-ui,sans-serif}
+.go b{font-size:15cqi;font-weight:700;line-height:1.05;letter-spacing:-.02em}
+.go span{font-size:max(15px,6.2cqi);margin-top:1cqi;font-variant-numeric:tabular-nums;opacity:.92}
+.disk svg{width:46%;height:46%}
+.face{object-fit:cover;background:var(--soft);display:block}
+.dial.send .t{animation:r 1.3s linear infinite}
+.dial.send .t line{stroke:var(--c);stroke-opacity:calc(var(--i)/60)}
+.dial.done .t line{stroke:var(--c);animation:yon .3s calc(var(--i)*9ms) ease-out backwards}
+@keyframes yon{from{stroke:#c3d0e0}}
+@keyframes nafas{50%{stroke-opacity:.35}}
+/* Tepa qism: butun eni bo'ylab, panel menyusi rangida */
+.tepa{background:var(--navy);color:#fff;margin:0 -16px;padding:14px 16px 16px;box-shadow:0 0 0 100vmax var(--navy);clip-path:inset(0 -100vmax)}
+.kim{display:flex;align-items:center;gap:12px}.kim .g{flex:1}.kim small{display:block;font-size:13.5px;line-height:1.35;color:#c9d7ec;overflow-wrap:anywhere}.kim b{display:block;font-size:18px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#ffffff1f;font-weight:600;flex:none}.idr{text-align:right;flex:none}
+/* Matn joyi hamma ekranda bir xil balandlikda: tugma joyidan qimirlamaydi */
+.say{color:#4c5b71;height:50px;flex:none;width:100%}.say b{display:block;color:var(--ink);font-weight:600}
+.juft{display:flex;justify-content:center;flex-wrap:wrap}
+.pn{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+/* Joylashuv: ish joyida bo'lmasa, tugma ochilmaydi va nima qilish shu yerda yoziladi */
+.joy{flex:none}.joy p{display:flex;align-items:center;gap:12px;font-size:14.5px;line-height:1.35;color:var(--mut)}.joy b{display:block;font-size:16px;font-weight:600;color:var(--ink)}.joy svg{width:26px;height:26px;flex:none}.joy .main{margin-top:12px}
+.joy.ok svg{color:var(--green)}.joy.xato svg{color:var(--no)}.joy.kut svg{animation:kut 1.2s ease-in-out infinite}@keyframes kut{50%{opacity:.3}}.yash{visibility:hidden}
+.dial.yop{--c:#9aa9bd}.dial.yop .go{cursor:default;box-shadow:none}.dial.yop .go:active{transform:none}.dial.yop .bosh{animation:none}.dial.och .go{animation:kut 1.4s ease-in-out infinite}
+.sec{min-height:48px;padding:0 10px;color:var(--mut)}
+.main{width:100%;min-height:54px;border-radius:14px;background:var(--blue);color:#fff;font-size:17px;font-weight:600}
+.main:disabled{opacity:.6}
+.stack{display:grid;gap:4px}
+@keyframes r{to{transform:rotate(1turn)}}
+.time{font-size:46px;font-weight:700;line-height:1.1;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.seg{display:flex;gap:8px}.seg button{flex:1;min-height:46px;border-radius:12px;font-weight:500}.seg [aria-pressed=true]{font-weight:600}
+.seg.ish{width:100%;margin-top:14px}.seg.ish button{background:#ffffff1a;color:#fff;padding:6px 4px;line-height:1.25;font-size:15px;overflow:hidden;text-overflow:ellipsis}.seg.ish small{display:block;font-size:12.5px;font-weight:400;opacity:.85}.seg.ish button:disabled{opacity:.4}.seg.ish [aria-pressed=true]{background:#fff;color:var(--navy)}.seg.ish.kop{overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px;width:auto}.seg.ish.kop button{flex:0 0 130px}
+.c-late{color:var(--late)}.c-no{color:var(--no)}
+#cam{display:none}
+/* Yengil harakat: ekran almashganda qismlar mayin chiqadi, belgi chiziladi */
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+@keyframes pop{from{opacity:0;transform:scale(.92)}}
+@keyframes chiz{from{stroke-dashoffset:24}}
+#v.new>*:not(:first-child){animation:up .45s cubic-bezier(.16,1,.3,1) backwards}
+#v.new>*:nth-child(2){animation-delay:.04s}#v.new>*:nth-child(3){animation-delay:.1s}
+#v.new .dial.in,#v.new .dial.out{animation:pop .5s cubic-bezier(.16,1,.3,1) backwards}
+.disk path{stroke-dasharray:24;animation:chiz .45s .35s ease-out backwards}
+@media(max-height:540px){.tepa{padding-block:10px 12px}.seg.ish{margin-top:10px}.mid{gap:10px}.time{font-size:34px}.go svg{display:none}}
+.dial.bad{width:max(120px,min(64cqw,100cqh - 110px,260px))}.dial.bad+.say{height:auto}
+@media(prefers-reduced-motion:reduce){.dial.send .t{animation-duration:4s}.go,.t line{transition:none}#v.new>*,#v.new .dial,.disk path,.dial.done .t line,.dial.out .bosh,.joy.kut svg{animation:none}}
+</style>
+</head>
+<body>
+<main id="v"><header class="tepa"><div class="kim"><span class="av"></span><div class="g"><small>&nbsp;</small><b>Xodim+</b><small>&nbsp;</small></div></div></header><div class="mid soat"><div class="dial yop och"><div class="go"><span>Ochilmoqda…</span></div></div><p class="say"></p></div></main>
+<input type="file" accept="image/*" capture="user" id="cam">
+<script src="/tg.js"></script>
+<script>
+{
+const tg=window.Telegram?.WebApp;
+tg?.ready();tg?.expand();
+const V=x=>tg?.isVersionAtLeast?.(x);
+if(V('7.7'))tg.disableVerticalSwipes();
+const $=s=>document.querySelector(s),v=$('#v'),cam=$('#cam');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const OY=['-yanvar','-fevral','-mart','-aprel','-may','-iyun','-iyul','-avgust','-sentabr','-oktabr','-noyabr','-dekabr'];
+const HK=['Yakshanba','Dushanba','Seshanba','Chorshanba','Payshanba','Juma','Shanba'];
+const ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const CAM=ic('<path d="M14.5 4h-5L7.5 6.5H5A2.5 2.5 0 0 0 2.5 9v8.5A2.5 2.5 0 0 0 5 20h14a2.5 2.5 0 0 0 2.5-2.5V9A2.5 2.5 0 0 0 19 6.5h-2.5z"/><circle cx="12" cy="13" r="3.4"/>');
+const NUQ=ic('<path d="M12 21.5s7-6.3 7-11.7a7 7 0 1 0-14 0c0 5.4 7 11.7 7 11.7z"/><circle cx="12" cy="9.8" r="2.6"/>');
+const TICK=ic('<path d="M5 12.5l4.5 4.5L19 7.5" />');
+// Vaqt telefon sozlamasidan qat'i nazar Toshkent bo'yicha (server ham shunday hisoblaydi).
+const TZ='Asia/Tashkent';
+const hm=()=>new Date().toLocaleTimeString('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit'});
+const ymd=()=>new Date().toLocaleDateString('en-CA',{timeZone:TZ}).split('-').map(Number);
+const dur=m=>m<60?`${m} daqiqa`:`${Math.floor(m/60)} soat${m%60?` ${m%60} daqiqa`:''}`;
+const pul=n=>String(n).replace(/\B(?=(\d{3})+$)/g,' ')+" so'm";
+const buzz=k=>tg?.HapticFeedback?.notificationOccurred(k);
+
+// Telegram sarlavhasi va pastki qatori ham ekran rangida bo'lsin.
+if(V('6.9'))tg.setHeaderColor('#15305a');if(V('6.1'))tg.setBackgroundColor('#eaf0f7');if(V('7.10'))tg.setBottomBarColor('#eaf0f7');
+const CHIZIQ=Array.from({length:60},(_,i)=>`<line x1="160" x2="160" y1="${i%5?9:4}" y2="18" transform="rotate(${i*6} 160 160)" style="--i:${i}"/>`).join('');
+const dial=(cls,inner)=>`<div class="dial ${cls}"><svg class="t" viewBox="0 0 320 320" aria-hidden="true">${CHIZIQ}</svg>${inner}</div>`;
+let me=null,ish=0,flow=null,timer=0,tayyor=false; // tayyor: serverdan yangi holat keldi
+// Oldingi ochilishdagi ism va ish vaqti telefonda turadi: ekran darhol chiqadi, keyin yangilanadi
+const KESH='me'+(tg?.initDataUnsafe?.user?.id||'');
+const kesh=()=>{try{const x=JSON.parse(localStorage.getItem(KESH));return x&&x.kun===ymd().join()?x.me:x&&{...x.me,today:null}}catch{return null}};
+const saqla=()=>{tayyor=true;try{localStorage.setItem(KESH,JSON.stringify({kun:ymd().join(),me}))}catch{}};
+
+async function call(r,b={}){
+  let x;
+  try{x=await fetch('/api/'+r,{method:'POST',headers:{'content-type':'application/json'},signal:AbortSignal.timeout?.(b.photo?45000:15000),body:JSON.stringify({initData:tg?.initData||'',til:TIL,...b})})}
+  catch{throw Object.assign(new Error("Internet aloqasi yo'q"),{kod:'tarmoq'})}
+  const j=await x.json().catch(()=>({error:'Server javob bermadi'}));
+  if(!x.ok)throw Object.assign(new Error(j.error||'Xatolik yuz berdi'),{yuz:j.yuz,kod:j.kod});
+  return j;
+}
+async function load(){
+  if(!me&&(me=kesh())){draw();aniqla()} // joylashuv ham shu zahoti izlana boshlaydi
+  try{me=await call('me',{ish});saqla();if(me.til&&me.til!==TIL)return tilga(me.til);draw();tekshir()}
+  catch(e){
+    try{if(e.kod==='royxat')localStorage.removeItem(KESH)}catch{}
+    me=null;tayyor=false;shown='';
+    const r=e.kod==='royxat',yop=r&&tg?.initData;
+    v.innerHTML=`<div class="mid"><h1>${esc(e.message)}</h1><p>${r?'Bot chatiga qaytib, savollarga javob bering. Keyin shu yerda "Keldim" tugmasi chiqadi.':e.kod==='tarmoq'?"Internetni tekshirib, qayta urinib ko'ring.":'Botga qaytib, istalgan xabar yozing va yangi tugmani bosing.'}</p></div><button class="main" id="again">${yop?'Chatga qaytish':'Qayta urinish'}</button>`;
+    $('#again').onclick=yop?()=>tg.close():load;
+  }
+}
+let shown='';
+function draw(){
+  // Animatsiya faqat ekran almashganda; holat yangilansa tugma miltillamaydi.
+  const key=flow?(flow.done?'done':'send'):'home';v.className=key===shown?'':'new';shown=key;
+  flow?drawFlow():drawHome();
+}
+
+/* ---- Joylashuv: ilova har ochilganda so'raladi. Odam ish joyida bo'lmasa, tugma ochilmaydi (server ham qayta tekshiradi) ---- */
+let joy={st:'kut'},known=null,olindi=0,navbat=0,tugadi=0,izlash=null,kutish=null,taxmin=false;
+// Avval tez (tarmoq bo'yicha) joy olinadi; u noaniq bo'lsa yoki uzoq chiqsa, GPS ning o'zi kutiladi
+const brauzer=(aniq,ms)=>new Promise(r=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>r(!aniq&&p.coords.accuracy>150?null:{lat:p.coords.latitude,lng:p.coords.longitude}),()=>r(null),{enableHighAccuracy:aniq,timeout:ms,maximumAge:aniq?0:30000}):r(null));
+function getLoc(aniq){return new Promise(res=>{
+  const lm=tg?.LocationManager,stop=setTimeout(()=>res(null),20000),done=x=>{clearTimeout(stop);res(x)};
+  const web=async()=>{const t=!aniq&&await brauzer(false,5000);taxmin=!!t;done(t||await brauzer(true,14000))};
+  if(!lm||!V('8.0'))return web();
+  const ask=()=>lm.isLocationAvailable?lm.getLocation(d=>d?done({lat:d.latitude,lng:d.longitude}):web()):web();
+  lm.isInited?ask():lm.init(ask);
+})}
+const aniqla=aniq=>izlash||=getLoc(aniq).then(x=>{known=x;olindi=x?Date.now():0;izlash=null});
+const tekshir=eski=>kutish=(async()=>{
+  const n=++navbat;joy={st:'kut'};yangila();
+  if(!eski||!known){if(izlash||Date.now()-olindi>10000)await aniqla()}
+  if(n!==navbat)return;
+  const sora=async()=>{try{await call('joy',{ish:me.ish,...known});return{st:'ok'}}catch(e){return{st:e.kod||'xato',m:e.message}}};
+  let y=await sora();
+  if(y.st==='uzoq'&&taxmin&&n===navbat){await aniqla(true);y=await sora()}
+  if(n!==navbat)return;
+  if(y.st==='tarmoq')y.m+=". Internetni tekshirib, qayta urinib ko'ring.";
+  joy=y;tugadi=Date.now();yangila();
+})();
+const ruxsat=()=>{const L=tg?.LocationManager;return V('8.0')&&L?.isInited&&L.isAccessRequested&&!L.isAccessGranted};
+function joyQutisi(yash){
+  const xato=!['kut','ok'].includes(joy.st),[a,...b]=(joy.m||'').split('. ');
+  const [t,k]=joy.st==='kut'?['Joylashuvingiz aniqlanmoqda…','Kutmasdan tugmani bosavering']:joy.st==='ok'?['Ish joyidasiz','Tugmani bosib, yuzingizni suratga oling']:[a,b.join('. ')];
+  return`<div class="pn joy ${xato?'xato':joy.st}${yash?' yash':''}" role="status"><p>${NUQ}<span><b>${esc(t)}</b>${esc(k)}</span></p>${xato?`<button class="main" id="qt">${joy.st==='joy'&&ruxsat()?'Joylashuvga ruxsat berish':'Qayta tekshirish'}</button>`:''}</div>`;
+}
+
+/* ---- Asosiy ekran: bitta tugma. Oxirgi belgi "keldi" bo'lsa Ketdim, aks holda Keldim; kun yopilmaydi ---- */
+const inside=()=>me.today?.last?.type==='in';
+function status(){
+  const l=me.today?.last;
+  if(me.leave)return inside()?`<b>${l.time} da keldingiz</b>Bugun ta'tildasiz`:`${l?`<b>${l.time} da ketdingiz</b>`:''}Bugun ta'tildasiz`;
+  if(!me.start)return inside()?`<b>${l.time} da keldingiz</b>Bugun dam olish kuni`:`${l?`<b>${l.time} da ketdingiz</b>`:''}Bugun dam olish kuni`;
+  if(inside()){const q=Math.ceil((me.to-Date.now())/6e4);return`<b>${l.time} da keldingiz</b>${q>0?`Ish tugashiga ${dur(q)}`:'Ish vaqti tugadi'}`}
+  return`${l?`<b>${l.time} da ketdingiz</b>`:''}Ish vaqti ${me.start} – ${me.end}`;
+}
+// Chiziqlar: tashqarida joriy soniya, ishda ish kunining o'tgan qismi
+function tik(){
+  const n=inside()&&me.start&&!me.leave?Math.round(59*Math.min(1,Math.max(0,(Date.now()-me.from)/(me.to-me.from)))):new Date().getSeconds();
+  document.querySelectorAll('#soat line').forEach((l,i)=>l.setAttribute('class',i===n?'bosh':i<n?'on':''));
+}
+function bosh(){
+  const [y,m,d]=ymd(),w=HK[new Date(Date.UTC(y,m-1,d)).getUTCDay()],ini=me.name.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase();
+  return`<header class="tepa"><div class="kim"><span class="av" aria-hidden="true">${esc(ini)}</span><div class="g"><small>${esc(me.org)}</small><b>${esc(me.name)}</b><small>${w}, ${d}${OY[m-1]}</small></div>${me.code?`<div class="idr"><small>ID raqam</small><b>${me.code}</b></div>`:''}</div>${me.ishlar?.length?`<div class="seg ish${me.ishlar.length>3?' kop':''}" role="group" aria-label="Qaysi ishingiz">${me.ishlar.map(i=>`<button data-ish="${i.id}" aria-pressed="${i.id===me.ish}"${i.yop||(flow&&i.id!==me.ish)?' disabled':''}>${esc(i.nom)}<small>${i.vaqt}</small></button>`).join('')}</div>`:''}</header>`;
+}
+// Joylashuv izlanayotganda ham tugma ochiq: odam kutib qolmaydi, masofa rasm yuborilganda baribir tekshiriladi
+const ochiq=()=>tayyor&&['kut','ok'].includes(joy.st);
+const qayta=()=>{const q=$('#qt');if(q)q.onclick=()=>{olindi=0;if(joy.st==='joy'&&ruxsat())tg.LocationManager.openSettings();else tekshir()}};
+// Joylashuv holati o'zgarsa faqat shu qism yangilanadi: bosilayotgan tugma ostidan almashib qolmaydi
+function yangila(){
+  if(flow||!me)return;
+  const g=$('#go'),j=$('.joy');if(!g||!j)return draw();
+  g.disabled=!ochiq();g.closest('.dial').classList.toggle('yop',!ochiq());j.outerHTML=joyQutisi();qayta();
+}
+function drawHome(){
+  const next=inside()?'out':'in',ok=ochiq();
+  v.innerHTML=`${bosh()}
+  <div class="mid soat" id="soat">${dial(next+(ok?'':' yop'),`<button class="go" id="go"${ok?'':' disabled'}>${CAM}<b>${next==='in'?'Keldim':'Ketdim'}</b><span id="clk">${hm()}</span></button>`)}<p class="say" id="say">${tayyor?status():''}</p></div>
+  ${joyQutisi()}`;
+  document.querySelectorAll('[data-ish]').forEach(b=>b.onclick=async()=>{ish=+b.dataset.ish;if(ish===me.ish)return;try{me=await call('me',{ish});if(!flow){draw();tekshir(1)}}catch{}});
+  qayta();
+  tik();$('#go').onclick=()=>{tg?.HapticFeedback?.impactOccurred('medium');shoot(next)};
+}
+setInterval(()=>{const c=$('#clk');if(!c)return;tik();if(c.textContent!==hm()){c.textContent=hm();if(tayyor)$('#say').innerHTML=status()}},1000);
+
+/* ---- Keldim/Ketdim: kamera -> o'zi yuboradi ---- */
+let kind='in',kamera=false;
+function shoot(k){kind=k;kamera=true;cam.value='';cam.click()}
+cam.onchange=()=>{
+  const f=cam.files[0];if(!f)return;
+  const img=new Image(),u=URL.createObjectURL(f);
+  img.onload=()=>{
+    const s=Math.min(1,640/Math.max(img.width,img.height)),c=document.createElement('canvas');
+    c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    URL.revokeObjectURL(u);flow={kind,photo:c.toDataURL('image/jpeg',.75)};send();
+  };
+  img.onerror=()=>{URL.revokeObjectURL(u);flow={kind,photo:null,err:"Rasm ochilmadi, qayta suratga oling"};draw()};
+  img.src=u;
+};
+async function send(){
+  const f=flow;f.err=null;f.yuz=false;f.step='Joylashuv aniqlanmoqda…';
+  if(joy.st==='kut'){draw();await kutish}
+  if(Date.now()-olindi>60e3){draw();await aniqla()} // rasm olingan paytdagi joy kerak
+  f.step='Yuborilmoqda…';draw();
+  try{
+    const r=await call('mark',{ish:me.ish,type:flow.kind,photo:flow.photo,...known});
+    me=r;saqla();flow.done=r;buzz('success');draw();
+    timer=setTimeout(close,r.kut?5000:2500);
+  }catch(e){
+    buzz('error');
+    if(['joy','uzoq','joysiz'].includes(e.kod)){flow=null;joy={st:e.kod,m:e.message};tugadi=Date.now();return draw()}
+    flow.err=e.message;flow.yuz=e.yuz;draw();
+  }
+}
+async function close(){
+  clearTimeout(timer);const t=flow?.done;flow=null;draw();
+  if(t){ish=0;const eski=me.ish;try{me=await call('me',{ish});saqla();if(flow)return;draw();if(me.ish!==eski)tekshir(1)}catch{}}
+}
+function drawFlow(){
+  const f=flow,inn=f.kind==='in';
+  if(f.done){
+    const late=inn&&f.done.late;
+    v.innerHTML=`${bosh()}<div class="mid soat" id="x">${dial('done '+f.kind,`<div class="disk">${TICK}</div>`)}<div class="say"><p class="time">${esc(f.done.time)}</p>${late?`<p class="c-late">${dur(late)} kechikdingiz</p>${f.done.today?.grace?`<p>Birinchi ${f.done.today.grace} daqiqa hisoblanmadi</p>`:''}${f.done.fine?`<p>Jarima ${pul(f.done.fine)}</p>`:''}`:`<p>${inn?'Keldingiz':'Ketdingiz'}</p>`}${f.done.kut?'<p>Yuzingiz tanilmadi, rasmni rahbaringiz tekshiradi</p>':''}</div></div>${joyQutisi(1)}`;
+    $('#x').onclick=close;return;
+  }
+  v.innerHTML=`${bosh()}<div class="mid soat">${dial((f.err?'bad ':'send ')+f.kind,f.photo?`<img class="face" src="${f.photo}" alt="Sizning rasmingiz">`:'<div class="face"></div>')}
+  <p class="say" role="status">${f.err?`<span class="c-no">${esc(f.err)}</span>`:f.step}</p></div>
+  ${f.err?`<div class="stack">${f.photo&&!f.yuz?'<button class="main" id="re">Qayta yuborish</button>':''}<div class="juft"><button class="${f.photo&&!f.yuz?'sec':'main'}" id="ph">Qayta suratga olish</button><button class="sec" id="x">Bekor qilish</button></div></div>`:joyQutisi(1)}`;
+  if(f.err){if($('#re'))$('#re').onclick=send;$('#ph').onclick=()=>shoot(f.kind);$('#x').onclick=close}
+}
+// Ilovaga qaytilganda joylashuv yana so'raladi. Kameradan qaytish va ruxsat oynasining yopilishi hisobga olinmaydi
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden||!me||flow)return;
+  if(kamera){kamera=false;return}
+  if(joy.st!=='kut'&&Date.now()-tugadi>3000){olindi=0;load()}
+});
+load();
+}
+</script>
+</body>
+</html>

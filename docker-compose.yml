@@ -1,0 +1,27 @@
+# Xodim+ va HTTPS (sertifikatni Caddy o'zi oladi va yangilaydi)
+services:
+  xodim:
+    build: .
+    restart: unless-stopped
+    environment:
+      BOT_TOKEN: ${BOT_TOKEN:?BOT_TOKEN kiritilmagan}
+      APP_URL: https://${DOMAIN:?DOMAIN kiritilmagan}
+      ADMIN_ID: ${ADMIN_ID:-}
+      PHOTO_DAYS: ${PHOTO_DAYS:-60}
+      YUZ_OQIM: ${YUZ_OQIM:-}
+      PORT: 8080
+      DATA_DIR: data
+    volumes:
+      - malumot:/app/data
+    logging:
+      options: { max-size: 10m, max-file: "3" }
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${DOMAIN} --to xodim:8080
+    ports: ["80:80", "443:443"]
+    volumes:
+      - sertifikat:/data
+volumes:
+  malumot:
+  sertifikat:
