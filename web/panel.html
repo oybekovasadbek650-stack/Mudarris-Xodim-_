@@ -43,7 +43,17 @@ nav p{font:700 19px/1.25 var(--h);padding:0 12px 20px;overflow-wrap:anywhere}
 nav button{display:flex;align-items:center;gap:12px;padding:0 12px;min-height:50px;border-radius:10px;color:#c9d7ec;font-weight:500;white-space:nowrap;transition:background .15s}
 nav button:hover{background:#ffffff14}nav button[aria-current=page]{background:#fff;color:var(--navy);font-weight:600}
 nav hr{border:0;border-top:1px solid #ffffff24;margin:8px 12px;width:auto}nav .men{margin-top:auto;display:flex;align-items:center;gap:10px;padding:14px 12px 0;border-top:1px solid #ffffff24;font-size:15px;line-height:1.3}nav .men b{display:block;font-weight:600;overflow-wrap:anywhere}nav .men small{color:#c9d7ec;font-size:13px;margin-right:10px}nav .men .av{width:38px;height:38px;background:#ffffff1f;color:#fff}nav .yana{display:none}.tlb{color:#fff;font-size:14px;font-weight:600;min-height:36px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#ffffff66}.tlb:hover{text-decoration-color:#fff}nav .men .tlb{width:auto;padding:0;background:none;justify-content:flex-start}
-nav .mk{display:block;padding:12px 12px 2px;color:#8296b4;font-size:12px;text-decoration:none;letter-spacing:.01em}nav .mk b{color:#c9d7ec;font-weight:600}nav .mk:hover b{color:#fff}.sz .tlb{min-height:0;margin-left:auto}
+nav .mk{display:block;padding:12px 12px 2px;color:#8296b4;font-size:12px;text-decoration:none;letter-spacing:.01em}nav .mk b{color:#c9d7ec;font-weight:600}nav .mk:hover b{color:#fff}
+.lang{display:flex;gap:4px;background:var(--soft);border-radius:11px;padding:4px}
+.lang button{flex:1;min-height:38px;border-radius:8px;color:var(--mut);font-weight:600;font-size:14px;background:none;transition:color .12s}
+.lang button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px #0000001c;cursor:default}
+.lang button:not(.on):hover{color:var(--ink)}
+.lang.dark{background:#ffffff14}
+.lang.dark button{color:#c9d7ec}
+.lang.dark button.on{background:#fff;color:var(--navy);box-shadow:none}
+.lang.dark button:not(.on):hover{color:#fff}
+nav .lang{margin:12px 12px 2px}nav .lang button:hover{background:none}
+.lang.sm{flex:0 0 auto}.lang.sm button{flex:0 0 auto;min-height:30px;padding:0 12px;font-size:13px}.sz .tlb{min-height:0;margin-left:auto}
 nav svg{width:22px;height:22px}nav i,.cnt{font-style:normal;font-size:13px;font-weight:600;background:var(--no);color:#fff;border-radius:20px;min-width:22px;text-align:center;padding:1px 6px;margin-left:auto}
 main{padding:34px clamp(16px,2.6vw,44px) 64px;max-width:1760px;width:100%}
 .hd{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:24px}.hd>div:first-child{flex:1 1 320px}.hd .mut{margin-top:6px;max-width:62ch}.hd select{width:240px;margin:0}
@@ -124,7 +134,7 @@ nav .sk{background-image:linear-gradient(90deg,rgba(255,255,255,.1) 30%,rgba(255
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:13px 20px;max-width:calc(100vw - 32px);z-index:9}
 @media(max-width:1000px){
 #app{display:block}nav .sk{flex:1;width:auto!important;margin:4px!important;height:44px!important}nav .sk:first-child{display:none}.skt{grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 18px}.skt .pn{background:var(--soft);border:0;border-radius:14px;padding:14px}main{padding:22px 16px calc(96px + env(safe-area-inset-bottom))}
-nav{position:fixed;inset:auto 0 0;height:auto;flex-direction:row;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:5;gap:2px}nav p,nav hr,nav .men,nav .mk,nav .kop{display:none!important}nav .yana{display:flex}
+nav{position:fixed;inset:auto 0 0;height:auto;flex-direction:row;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:5;gap:2px}nav p,nav hr,nav .men,nav .mk,nav .lang,nav .kop{display:none!important}nav .yana{display:flex}
 nav button{flex:1 1 0;flex-direction:column;justify-content:center;gap:2px;padding:0;font-size:11.5px;min-height:54px;position:relative}nav i{position:absolute;top:1px;left:54%;margin:0;min-width:18px;font-size:11px;padding:0 4px}
 section{margin-top:32px}.hk{display:flex;gap:5px;margin:4px 0 10px}.hk button{flex:1;min-height:54px;text-align:center;border-radius:10px;background:var(--soft);font-weight:600}.hk small{display:block;font-size:12.5px;font-weight:400;color:var(--mut)}.hk .bu{color:var(--blue)}.hk [aria-pressed=true]{background:var(--navy);color:#fff}.hk [aria-pressed=true] small{color:#c9d7ec}.gr .c:not(.on){display:none}.gr th:first-child{width:auto}.gr th.c{width:124px}.gr td.c button{font-size:15px}.fl{grid-template-columns:1fr;gap:24px}.fl .map{height:300px;position:relative;top:0;order:-1}.jami{grid-template-columns:1fr 1fr}.jami b{font-size:17px}.jami div{padding:12px}.sum{grid-template-columns:1fr 1fr}.sum button{padding:12px 14px}.sum b{font-size:27px}
 .row .t{display:none}.row .e{width:auto;text-align:right}.row .go{display:none}.row{gap:12px}.st{font-size:14px}.row .e small{display:block!important}
@@ -177,8 +187,9 @@ async function call(r,b={}){
   return j;
 }
 const p=(r,b)=>call('p/'+r,b);
-const BT=TIL==='ru'?['uz',"O'zbekcha"]:['ru','Русский'],tilT=c=>`<button type="button" class="${c}" data-til>${BT[1]}</button>`;
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-til]');if(!b)return;b.disabled=true;try{await p('til',{til:BT[0]});tilga(BT[0])}catch(x){b.disabled=false;toast(x.message)}});
+const LANGS=[['uz',"O'zbekcha"],['ru','Русский']];
+const langSel=(c='',sm)=>`<div class="lang${c?' '+c:''}${sm?' sm':''}" role="group" aria-label="Til / Язык">${LANGS.map(([v,t])=>`<button type="button" data-set="${v}"${TIL===v?' class="on" aria-current="true"':''}>${t}</button>`).join('')}</div>`;
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-set]');if(!b||b.classList.contains('on'))return;const til=b.dataset.set;b.closest('.lang')?.querySelectorAll('button').forEach(x=>x.disabled=true);try{await p('til',{til});tilga(til)}catch(x){b.closest('.lang')?.querySelectorAll('button').forEach(y=>y.disabled=false);toast(x.message)}});
 let tt;const toast=t=>{const e=$('#toast');(dlg.open?dlg:document.body).append(e);e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2800)};
 const opts=(l,v)=>l.map(x=>`<option value="${x.id}"${x.id==v?' selected':''}>${esc(x.name)}</option>`).join('');
 // Rasmlar faqat ekranga yaqinlashganda olinadi
@@ -661,7 +672,7 @@ function setup(){
     ()=>`<h1>Qachon ishlaysiz?</h1><p class="mut">Kechikish shu vaqtdan hisoblanadi. Boshqa smenalarni keyin qo'shasiz.</p>${W.har?`<div>${kunForma(W.har)}</div>`:`<div class="szk" role="group" aria-label="Ish kunlari">${[1,2,3,4,5,6,0].map(i=>`<button type="button" data-kn="${i}" aria-pressed="${!!W.kun[i]}" aria-label="${HK[i]}">${SK[i]}</button>`).join('')}</div><div class="two"><label>Boshlanishi${tm('sa',W.a)}</label><label>Tugashi${tm('sb',W.b)}</label></div><button type="button" class="lnk" id="har">Har kuni har xil vaqtda</button>`}`
   ];
   function chiz(er=''){
-    A.innerHTML=`<div class="sz"><header><div><p>${W.q<3?'Xodim+ ni sozlash':esc(W.org)}</p>${W.q<3?`${W.q?'':tilT('tlb')}<span>${W.q+1} / 3</span><i aria-hidden="true">${[0,1,2].map(k=>`<u class="${k<=W.q?'on':''}"></u>`).join('')}</i>`:''}</div></header><div class="szi"><section>${W.q<3?SAV[W.q]():`<h1>Hammasi tayyor</h1><p class="mut">${inTg?'Endi xodimlarni qo\'shasiz. O\'zingiz ham "Keldim" bosadigan bo\'lsangiz, pastdagi tugmani bosing: bot chatda bir nechta savol beradi.':"Endi xodimlarni qo'shasiz. Ular botda bitta tugma bilan belgilaydi."}</p>`}<p class="err" id="e" role="alert">${esc(er)}</p>
+    A.innerHTML=`<div class="sz"><header><div><p>${W.q<3?'Xodim+ ni sozlash':esc(W.org)}</p>${W.q<3?`${W.q?'':langSel('dark',1)}<span>${W.q+1} / 3</span><i aria-hidden="true">${[0,1,2].map(k=>`<u class="${k<=W.q?'on':''}"></u>`).join('')}</i>`:''}</div></header><div class="szi"><section>${W.q<3?SAV[W.q]():`<h1>Hammasi tayyor</h1><p class="mut">${inTg?'Endi xodimlarni qo\'shasiz. O\'zingiz ham "Keldim" bosadigan bo\'lsangiz, pastdagi tugmani bosing: bot chatda bir nechta savol beradi.':"Endi xodimlarni qo'shasiz. Ular botda bitta tugma bilan belgilaydi."}</p>`}<p class="err" id="e" role="alert">${esc(er)}</p>
       ${W.q<3?`<button class="btn p" id="go">${W.q<2?'Davom etish':'Tayyor'}</button>${W.q&&!BB?'<button class="lnk" id="oq">Orqaga</button>':''}`:`<button class="btn p" id="pan">Panelga o'tish</button>${inTg?'<button class="btn" id="men">O\'zim ham xodimman</button>':''}`}</section>${yoy()}</div></div>`;
     scrollTo(0,0);if(BB){BB.offClick(orqa);W.q&&W.q<3?(BB.show(),BB.onClick(orqa)):BB.hide()}
     if(W.q===3){const chiq=()=>{rang('#ffffff');A.style.display='';tab='bugun';boot()};$('#pan').onclick=chiq;if($('#men'))$('#men').onclick=async()=>{try{await p('men');tg.close()}catch(e){$('#e').textContent=e.message}};return}
@@ -694,9 +705,9 @@ const IZOH={grafik:'Smenalar, kim qaysi kuni ishlashi',hisobot:'Oy bo\'yicha kel
 const yoy=()=>{const h=min(hozir())/30;return`<div class="yoy" aria-hidden="true"><svg viewBox="0 0 200 101">${Array.from({length:49},(_,i)=>`<path${i<=h?' class="on"':''} d="M100 ${i%12?i%2?9:6:1}V24" transform="rotate(${i*3.75-90} 100 100)"/>`).join('')}</svg></div>`};
 const menyu=()=>TABS.filter(([k])=>B.all||!['oylik','filiallar','sozlama'].includes(k));
 function nav(){
-  $('#app').removeAttribute('aria-busy');$('#app').innerHTML=`<nav aria-label="Bo'limlar"><p>${esc(B.org)}</p>${menyu().map(([k,t])=>`${k==='grafik'||k==='filiallar'?'<hr>':''}<button data-t="${k}"${KOP.includes(k)?' class="kop"':''}>${IC[k]}<span>${t}</span><i hidden></i></button>`).join('')}<button class="yana" id="yana">${IC.yana}<span>Yana</span></button><div class="men">${av(B.name)}<div><b>${esc(B.name)}</b><small>${B.all?'Bosh rahbar':esc(B.branches[0]?.name)+' rahbari'}</small>${tilT('tlb')}</div></div><a class="mk" href="https://instagram.com/nex_traces" target="_blank" rel="noopener">Yaratuvchi · <b>Nex Traces</b></a></nav><main id="m"><p class="mut">Yuklanmoqda…</p></main>`;
+  $('#app').removeAttribute('aria-busy');$('#app').innerHTML=`<nav aria-label="Bo'limlar"><p>${esc(B.org)}</p>${menyu().map(([k,t])=>`${k==='grafik'||k==='filiallar'?'<hr>':''}<button data-t="${k}"${KOP.includes(k)?' class="kop"':''}>${IC[k]}<span>${t}</span><i hidden></i></button>`).join('')}<button class="yana" id="yana">${IC.yana}<span>Yana</span></button><div class="men">${av(B.name)}<div><b>${esc(B.name)}</b><small>${B.all?'Bosh rahbar':esc(B.branches[0]?.name)+' rahbari'}</small></div></div>${langSel('dark')}<a class="mk" href="https://instagram.com/nex_traces" target="_blank" rel="noopener">Yaratuvchi · <b>Nex Traces</b></a></nav><main id="m"><p class="mut">Yuklanmoqda…</p></main>`;
   $$('[data-t]').forEach(b=>b.onclick=()=>jump(b.dataset.t,{off:false}));
-  $('#yana').onclick=()=>{open("Boshqa bo'limlar",menyu().filter(([k])=>KOP.includes(k)).map(([k,t])=>`<button type="button" class="opt" data-y="${k}">${IC[k]}<span><b>${t}</b><span class="mut sm">${IZOH[k]}</span></span></button>`).join('')+tilT('btn'));F.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{dlg.close();jump(b.dataset.y,{off:false})})};
+  $('#yana').onclick=()=>{open("Boshqa bo'limlar",menyu().filter(([k])=>KOP.includes(k)).map(([k,t])=>`<button type="button" class="opt" data-y="${k}">${IC[k]}<span><b>${t}</b><span class="mut sm">${IZOH[k]}</span></span></button>`).join('')+'<p class="mut sm" style="margin:2px 2px -4px">Til / Язык</p>'+langSel());F.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{dlg.close();jump(b.dataset.y,{off:false})})};
 }
 async function draw(){
   const my=++seq;$$('[data-t]').forEach(b=>b.dataset.t===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));KOP.includes(tab)?$('#yana').setAttribute('aria-current','page'):$('#yana').removeAttribute('aria-current');
