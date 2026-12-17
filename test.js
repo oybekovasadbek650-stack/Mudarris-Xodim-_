@@ -206,6 +206,15 @@ test("to'liq oqim", async () => {
   const l = await api('login', 0, { k }); assert.equal(l.code, 200); assert.match(l.cookie, /HttpOnly; Secure; SameSite=Strict/);
   assert.equal((await api('login', 0, { k })).code, 401);
   assert.equal((await api('p/boot', 0, {}, { cookie: l.cookie.split(';')[0] })).org, 'Demo');
+  // Login + parol bilan kirish (foydalanuvchi talabi)
+  assert.equal((await api('p/parol', BOSS, { login: 'ab', parol: 'uzunparol' })).code, 400);
+  assert.equal((await api('p/parol', BOSS, { login: 'rahbar', parol: '123' })).code, 400);
+  assert.equal((await api('p/parol', BOSS, { login: 'Rahbar', parol: 'sinov123' })).ok, true);
+  assert.equal((await api('p/boot', BOSS)).login, 'rahbar');
+  const pl = await api('login', 0, { login: 'rahbar', parol: 'sinov123' }); assert.equal(pl.code, 200); assert.match(pl.cookie, /HttpOnly; Secure/);
+  assert.equal((await api('p/boot', 0, {}, { cookie: pl.cookie.split(';')[0] })).org, 'Demo');
+  assert.equal((await api('login', 0, { login: 'rahbar', parol: 'xato' })).code, 401);
+  assert.equal((await api('login', 0, { login: 'yoq', parol: 'sinov123' })).code, 401);
 
   // Bo'shatilgan xodim kira olmaydi
   assert.equal((await api('p/empoff', BOSS, { id: d[0].id })).code, 200);
