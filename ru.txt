@@ -661,3 +661,5 @@ Kalit olish => Получить ключ
 XODIMPLUS_MANZIL = "{0}"\nXODIMPLUS_KALIT = "{1}" => XODIMPLUS_MANZIL = "{0}"\nXODIMPLUS_KALIT = "{1}"
 Kamera kaliti => Ключ камеры
 Kamera kompyuteridagi C:\\davomat\\sozlamalar.py fayliga shu ikki qatorni yozing. Kalit faqat hozir ko'rinadi, uni hech kimga bermang. => Впишите эти две строки в файл C:\\davomat\\sozlamalar.py на компьютере камеры. Ключ показывается только сейчас, никому его не давайте.
+Nex Traces => Nex Traces
+Yaratuvchi · => Разработчик ·
