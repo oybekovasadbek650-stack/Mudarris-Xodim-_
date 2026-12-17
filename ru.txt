@@ -683,3 +683,5 @@ Birinchi marta yoki parolni unutdingizmi? Botda => Первый раз или з
 "Kompyuterda ochish" => «Открыть на компьютере»
 tugmasini bosing — havola orqali kirib, parol o'rnatasiz. => нажмите кнопку — войдёте по ссылке и зададите пароль.
 Kirib bo'lmadi => Не удалось войти
+Bosh sahifa => Главная
+Login va parolingizni kiriting. => Введите логин и пароль.

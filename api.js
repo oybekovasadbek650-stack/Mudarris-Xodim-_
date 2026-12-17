@@ -779,6 +779,7 @@ module.exports = function makeApi({ yuz, db, tg, token, photos, docs, botName })
   async function javob(route, body, cookie) {
     try {
       const [g, k] = route.split('/');
+      if (route === 'brend') return [200, { org: db.conf('org') || '' }]; // kirish sahifasi uchun kompaniya nomi (ochiq)
       if (route === 'login') { // panelga kirish: login+parol yoki botdan bir martalik havola
         let uid;
         if (body.k) uid = need(tg.useToken('kirish', body.k), 'Havola eskirgan yoki ishlatilgan. Botdan yangisini oling', 401).id;

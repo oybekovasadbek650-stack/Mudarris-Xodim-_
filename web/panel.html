@@ -39,7 +39,11 @@ option::checkmark{order:1;margin-left:auto;content:'';width:18px;height:18px;fle
 /* Karkas */
 #app{display:grid;grid-template-columns:256px minmax(0,1fr);min-height:100dvh}
 nav{background:var(--navy);color:#fff;padding:22px 14px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:4px}
-nav p{font:700 19px/1.25 var(--h);padding:0 12px 20px;overflow-wrap:anywhere}
+nav .brand{display:flex;align-items:center;gap:11px;padding:2px 10px 18px;margin:0;background:none;border:0;cursor:pointer;color:#fff;text-align:left;width:auto;min-height:0}
+nav .brand .olm{width:30px;height:28px;flex:none}
+nav .brand span{font:700 19px/1.2 var(--h);overflow-wrap:anywhere}
+nav .brand:hover{background:none}nav .brand:hover span{text-decoration:underline;text-underline-offset:3px}
+nav .brand[aria-current=page]{background:none;color:#fff;font-weight:700}
 nav button{display:flex;align-items:center;gap:12px;padding:0 12px;min-height:50px;border-radius:10px;color:#c9d7ec;font-weight:500;white-space:nowrap;transition:background .15s}
 nav button:hover{background:#ffffff14}nav button[aria-current=page]{background:#fff;color:var(--navy);font-weight:600}
 nav hr{border:0;border-top:1px solid #ffffff24;margin:8px 12px;width:auto}nav .men{margin-top:auto;display:flex;align-items:center;gap:10px;padding:14px 12px 0;border-top:1px solid #ffffff24;font-size:15px;line-height:1.3}nav .men b{display:block;font-weight:600;overflow-wrap:anywhere}nav .men small{color:#c9d7ec;font-size:13px;margin-right:10px}nav .men .av{width:38px;height:38px;background:#ffffff1f;color:#fff}nav .yana{display:none}.tlb{color:#fff;font-size:14px;font-weight:600;min-height:36px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#ffffff66}.tlb:hover{text-decoration-color:#fff}nav .men .tlb{width:auto;padding:0;background:none;justify-content:flex-start}
@@ -54,14 +58,20 @@ nav .mk{display:block;padding:12px 12px 2px;color:#8296b4;font-size:12px;text-de
 .lang.dark button:not(.on):hover{color:#fff}
 nav .lang{margin:12px 12px 2px}nav .lang button:hover{background:none}
 .lang.sm{flex:0 0 auto}.lang.sm button{flex:0 0 auto;min-height:30px;padding:0 12px;font-size:13px}.sz .tlb{min-height:0;margin-left:auto}
-.kir{min-height:100dvh;display:grid;place-items:center;padding:24px;background:#eaf0f7}
-.kir .card{width:min(400px,100%);background:#fff;border:1px solid #dbe4ef;border-radius:18px;padding:32px 28px;box-shadow:0 18px 50px rgba(15,27,45,.1);display:flex;flex-direction:column;gap:14px}
-.kir .mark{width:52px;height:52px;border-radius:13px;background:var(--navy);color:#fff;font-weight:700;font-size:26px;display:grid;place-items:center}
-.kir h1{font-size:25px;font-weight:650;margin-top:4px;letter-spacing:-.02em}.kir>.card>.mut{margin-top:-6px}
+.kir{min-height:100dvh;display:grid;place-items:center;padding:24px;position:relative;overflow:hidden;background:#eef3fa}
+.kirbg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(1200px 560px at 50% -12%,#dbe8f9 0%,#eef3fa 58%,#e8eef7 100%)}
+.kir .card{position:relative;width:min(400px,100%);background:#fff;border:1px solid #e3ebf4;border-radius:20px;padding:34px 30px;box-shadow:0 1px 2px rgba(15,27,45,.04),0 30px 70px rgba(15,27,45,.16);display:flex;flex-direction:column;gap:13px}
+.kir .card::before{content:"";position:absolute;inset:0 0 auto;height:4px;border-radius:20px 20px 0 0;background:linear-gradient(90deg,#4f8fe0,#17407e)}
+.kir .brand{display:flex;align-items:center;gap:13px;margin-bottom:4px}
+.kir .olm{width:46px;height:42px;flex:none;filter:drop-shadow(0 5px 12px rgba(47,91,168,.32))}
+.kir .bt b{display:block;font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.kir .bt small{display:block;color:var(--mut);font-size:12.5px;letter-spacing:.02em;margin-top:3px}
+.kir h1{font-size:20px;font-weight:650;margin-top:6px;letter-spacing:-.02em}.kir .sub{margin-top:-8px}
 .kir label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mut);font-weight:500}
 .kir input{font:inherit;font-size:16px;color:var(--ink);padding:12px 14px;border:1px solid #cbd5e1;border-radius:10px;background:#fff}
 .kir input:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
-.kir .btn{margin-top:4px}.kir .hint{margin-top:4px;line-height:1.55}.kir>.lang{margin-top:12px;width:min(400px,100%)}
+.kir .btn{margin-top:4px}.kir .hint{margin-top:4px;line-height:1.55}
+.kir .card .lang{align-self:center;margin-top:10px}.kir .card .lang button{min-height:32px;padding:0 14px}
 nav svg{width:22px;height:22px}nav i,.cnt{font-style:normal;font-size:13px;font-weight:600;background:var(--no);color:#fff;border-radius:20px;min-width:22px;text-align:center;padding:1px 6px;margin-left:auto}
 main{padding:34px clamp(16px,2.6vw,44px) 64px;max-width:1760px;width:100%}
 .hd{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:24px}.hd>div:first-child{flex:1 1 320px}.hd .mut{margin-top:6px;max-width:62ch}.hd select{width:240px;margin:0}
@@ -142,7 +152,7 @@ nav .sk{background-image:linear-gradient(90deg,rgba(255,255,255,.1) 30%,rgba(255
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:13px 20px;max-width:calc(100vw - 32px);z-index:9}
 @media(max-width:1000px){
 #app{display:block}nav .sk{flex:1;width:auto!important;margin:4px!important;height:44px!important}nav .sk:first-child{display:none}.skt{grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 18px}.skt .pn{background:var(--soft);border:0;border-radius:14px;padding:14px}main{padding:22px 16px calc(96px + env(safe-area-inset-bottom))}
-nav{position:fixed;inset:auto 0 0;height:auto;flex-direction:row;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:5;gap:2px}nav p,nav hr,nav .men,nav .mk,nav .lang,nav .kop{display:none!important}nav .yana{display:flex}
+nav{position:fixed;inset:auto 0 0;height:auto;flex-direction:row;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:5;gap:2px}nav .brand,nav hr,nav .men,nav .mk,nav .lang,nav .kop{display:none!important}nav .yana{display:flex}
 nav button{flex:1 1 0;flex-direction:column;justify-content:center;gap:2px;padding:0;font-size:11.5px;min-height:54px;position:relative}nav i{position:absolute;top:1px;left:54%;margin:0;min-width:18px;font-size:11px;padding:0 4px}
 section{margin-top:32px}.hk{display:flex;gap:5px;margin:4px 0 10px}.hk button{flex:1;min-height:54px;text-align:center;border-radius:10px;background:var(--soft);font-weight:600}.hk small{display:block;font-size:12.5px;font-weight:400;color:var(--mut)}.hk .bu{color:var(--blue)}.hk [aria-pressed=true]{background:var(--navy);color:#fff}.hk [aria-pressed=true] small{color:#c9d7ec}.gr .c:not(.on){display:none}.gr th:first-child{width:auto}.gr th.c{width:124px}.gr td.c button{font-size:15px}.fl{grid-template-columns:1fr;gap:24px}.fl .map{height:300px;position:relative;top:0;order:-1}.jami{grid-template-columns:1fr 1fr}.jami b{font-size:17px}.jami div{padding:12px}.sum{grid-template-columns:1fr 1fr}.sum button{padding:12px 14px}.sum b{font-size:27px}
 .row .t{display:none}.row .e{width:auto;text-align:right}.row .go{display:none}.row{gap:12px}.st{font-size:14px}.row .e small{display:block!important}
@@ -197,6 +207,7 @@ async function call(r,b={}){
 const p=(r,b)=>call('p/'+r,b);
 const LANGS=[['uz',"O'zbekcha"],['ru','Русский']];
 const langSel=(c='',sm)=>`<div class="lang${c?' '+c:''}${sm?' sm':''}" role="group" aria-label="Til / Язык">${LANGS.map(([v,t])=>`<button type="button" data-set="${v}"${TIL===v?' class="on" aria-current="true"':''}>${t}</button>`).join('')}</div>`;
+const OLMOS=(g)=>`<svg class="olm" viewBox="0 0 48 44" aria-hidden="true">${g?`<defs><linearGradient id="og" x1="0" y1="0" x2=".45" y2="1"><stop offset="0" stop-color="#cfe6ff"/><stop offset=".45" stop-color="#4f8fe0"/><stop offset="1" stop-color="#17407e"/></linearGradient></defs>`:''}<path d="M15 3H33L42 16 24 41 6 16Z" fill="${g?'url(#og)':'#fff'}"${g?'':' fill-opacity=".95"'}/><path d="M6 16h36M15 3l6 13M33 3l-6 13M21 16l3 25M27 16l-3 25M24 3v13" stroke="${g?'#fff':'#17407e'}" stroke-opacity="${g?'.42':'.3'}" stroke-width="1.1" fill="none" stroke-linejoin="round"/></svg>`;
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-set]');if(!b||b.classList.contains('on'))return;const til=b.dataset.set;b.closest('.lang')?.querySelectorAll('button').forEach(x=>x.disabled=true);try{await p('til',{til})}catch{}tilga(til)});
 let tt;const toast=t=>{const e=$('#toast');(dlg.open?dlg:document.body).append(e);e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2800)};
 const opts=(l,v)=>l.map(x=>`<option value="${x.id}"${x.id==v?' selected':''}>${esc(x.name)}</option>`).join('');
@@ -716,7 +727,7 @@ const IZOH={grafik:'Smenalar, kim qaysi kuni ishlashi',hisobot:'Oy bo\'yicha kel
 const yoy=()=>{const h=min(hozir())/30;return`<div class="yoy" aria-hidden="true"><svg viewBox="0 0 200 101">${Array.from({length:49},(_,i)=>`<path${i<=h?' class="on"':''} d="M100 ${i%12?i%2?9:6:1}V24" transform="rotate(${i*3.75-90} 100 100)"/>`).join('')}</svg></div>`};
 const menyu=()=>TABS.filter(([k])=>B.all||!['oylik','filiallar','sozlama'].includes(k));
 function nav(){
-  $('#app').removeAttribute('aria-busy');$('#app').innerHTML=`<nav aria-label="Bo'limlar"><p>${esc(B.org)}</p>${menyu().map(([k,t])=>`${k==='grafik'||k==='filiallar'?'<hr>':''}<button data-t="${k}"${KOP.includes(k)?' class="kop"':''}>${IC[k]}<span>${t}</span><i hidden></i></button>`).join('')}<button class="yana" id="yana">${IC.yana}<span>Yana</span></button><div class="men">${av(B.name)}<div><b>${esc(B.name)}</b><small>${B.all?'Bosh rahbar':esc(B.branches[0]?.name)+' rahbari'}</small></div></div>${langSel('dark')}<a class="mk" href="https://instagram.com/nex_traces" target="_blank" rel="noopener">Yaratuvchi · <b>Nex Traces</b></a></nav><main id="m"><p class="mut">Yuklanmoqda…</p></main>`;
+  $('#app').removeAttribute('aria-busy');$('#app').innerHTML=`<nav aria-label="Bo'limlar"><button class="brand" data-t="bugun" aria-label="Bosh sahifa">${OLMOS()}<span id="onom">${esc(B.org)}</span></button>${menyu().map(([k,t])=>`${k==='grafik'||k==='filiallar'?'<hr>':''}<button data-t="${k}"${KOP.includes(k)?' class="kop"':''}>${IC[k]}<span>${t}</span><i hidden></i></button>`).join('')}<button class="yana" id="yana">${IC.yana}<span>Yana</span></button><div class="men">${av(B.name)}<div><b>${esc(B.name)}</b><small>${B.all?'Bosh rahbar':esc(B.branches[0]?.name)+' rahbari'}</small></div></div>${langSel('dark')}<a class="mk" href="https://instagram.com/nex_traces" target="_blank" rel="noopener">Yaratuvchi · <b>Nex Traces</b></a></nav><main id="m"><p class="mut">Yuklanmoqda…</p></main>`;
   $$('[data-t]').forEach(b=>b.onclick=()=>jump(b.dataset.t,{off:false}));
   $('#yana').onclick=()=>{open("Boshqa bo'limlar",menyu().filter(([k])=>KOP.includes(k)).map(([k,t])=>`<button type="button" class="opt" data-y="${k}">${IC[k]}<span><b>${t}</b><span class="mut sm">${IZOH[k]}</span></span></button>`).join('')+'<p class="mut sm" style="margin:2px 2px -4px">Til / Язык</p>'+langSel());F.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{dlg.close();jump(b.dataset.y,{off:false})})};
 }
@@ -731,10 +742,11 @@ async function draw(){
   if($('#br'))$('#br').onchange=e=>{S.branch=e.target.value;S.n=100;draw()};
   $$('[data-go]').forEach(b=>b.onclick=()=>jump(b.dataset.go));
 }
-async function reload(){try{B=await p('boot');$('nav p').textContent=B.org}catch(e){toast(e.message)}await draw()}
-function kirish(){
+async function reload(){try{B=await p('boot');const s=$('#onom');if(s)s.textContent=B.org}catch(e){toast(e.message)}await draw()}
+async function kirish(){
   $('#app').removeAttribute('aria-busy');$('#app').style.display='block';
-  $('#app').innerHTML=`<div class="kir"><form class="card" id="lf"><span class="mark" aria-hidden="true">X+</span><h1>Xodim+ paneli</h1><p class="mut">Davom etish uchun login va parolingizni kiriting.</p><label>Login<input id="lg" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></label><label>Parol<input id="pw" type="password" autocomplete="current-password"></label><p class="err" id="le" role="alert"></p><button class="btn p" type="submit">Kirish</button><p class="mut sm hint">Birinchi marta yoki parolni unutdingizmi? Botda <b>"Kompyuterda ochish"</b> tugmasini bosing — havola orqali kirib, parol o'rnatasiz.</p></form>${langSel()}</div>`;
+  let org='';try{org=(await call('brend')).org||''}catch{}
+  $('#app').innerHTML=`<div class="kir"><div class="kirbg" aria-hidden="true"></div><form class="card" id="lf"><div class="brand">${OLMOS(1)}<div class="bt"><b>${esc(org||'Xodim+')}</b><small>Xodim+ · davomat tizimi</small></div></div><h1>Panelga kirish</h1><p class="mut sub">Login va parolingizni kiriting.</p><label>Login<input id="lg" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></label><label>Parol<input id="pw" type="password" autocomplete="current-password"></label><p class="err" id="le" role="alert"></p><button class="btn p" type="submit">Kirish</button><p class="mut sm hint">Birinchi marta yoki parolni unutdingizmi? Botda <b>"Kompyuterda ochish"</b> tugmasini bosing — havola orqali kirib, parol o'rnatasiz.</p>${langSel('sm')}</form></div>`;
   const f=$('#lf');
   f.onsubmit=async ev=>{ev.preventDefault();const b=f.querySelector('button[type=submit]');b.disabled=true;$('#le').textContent='';
     try{await call('login',{login:$('#lg').value.trim(),parol:$('#pw').value});location.reload()}
